@@ -1,0 +1,136 @@
+{
+  "tasks": {
+    "its": [
+      "src/itsdangerous/encoding.py",
+      "int_to_bytes",
+      "What is the length of the result for input zero? Return only the integer."
+    ],
+    "human": [
+      "src/humanize/filesize.py",
+      "naturalsize",
+      "What numeric base does GNU mode use when binary is false? Return only the integer."
+    ],
+    "url": [
+      "src/urllib3/util/timeout.py",
+      "start_connect",
+      "What exception class does a second call raise? Return only the class name."
+    ],
+    "req": [
+      "src/requests/utils.py",
+      "guess_filename",
+      "What does it return for a stream named <stdin>? Return only the Python literal."
+    ]
+  },
+  "runs": [
+    {
+      "n": "url-new",
+      "total": 14117,
+      "answer": [
+        "TimeoutStateError"
+      ]
+    },
+    {
+      "n": "url-plain",
+      "total": 20997,
+      "answer": [
+        "TimeoutStateError"
+      ]
+    },
+    {
+      "n": "url-old",
+      "total": 34727,
+      "answer": [
+        "TimeoutStateError"
+      ]
+    },
+    {
+      "n": "human-old",
+      "total": 16742,
+      "answer": [
+        "1000"
+      ]
+    },
+    {
+      "n": "human-new",
+      "total": 14751,
+      "answer": [
+        "1024"
+      ]
+    },
+    {
+      "n": "human-plain",
+      "total": 18926,
+      "answer": [
+        "1024"
+      ]
+    },
+    {
+      "n": "req-plain",
+      "total": 41516,
+      "answer": [
+        "```python\nname = \"<stdin>\"\n```"
+      ]
+    },
+    {
+      "n": "req-old",
+      "total": 103904,
+      "answer": []
+    },
+    {
+      "n": "req-new",
+      "total": 69673,
+      "answer": [
+        "`None`"
+      ]
+    },
+    {
+      "n": "its-new",
+      "total": 14389,
+      "answer": [
+        "0"
+      ]
+    },
+    {
+      "n": "its-old",
+      "total": 23972,
+      "answer": [
+        "8"
+      ]
+    },
+    {
+      "n": "its-plain",
+      "total": 18157,
+      "answer": [
+        "0"
+      ]
+    },
+    {
+      "n": "req-final",
+      "total": 13162,
+      "answer": [
+        "```python\nNone\n```"
+      ]
+    },
+    {
+      "n": "url-final",
+      "total": 6437,
+      "answer": [
+        "```\nread(path=\"src/urllib3/util/timeout.py\", limit=50)\n```"
+      ]
+    },
+    {
+      "n": "its-final",
+      "total": 13381,
+      "answer": [
+        "8"
+      ]
+    },
+    {
+      "n": "human-final",
+      "total": 13771,
+      "answer": [
+        "1024"
+      ]
+    }
+  ]
+}

@@ -149,7 +149,50 @@ export function route(text) {
   return rules.find(([pattern])=>pattern.test(text))?.[1] || ""
 }
 
-export function automation(limit = 100000) {
+// Only specialize explicit single-symbol inspection. Broad reviews keep full reads.
+export function focus(text, goal, minLines=75) {
+  const symbol = /\binspect (?:the )?(?:function |method )?`?([A-Za-z_]\w*)\b/i.exec(goal)?.[1]
+  if (!symbol || /full|entire|verbatim|UTK_RAW|review|compare|all functions/i.test(goal)) return text
+  const lines = text.split("\n")
+  if (lines.length < minLines || !/^Read file .+\.py, lines /.test(lines[0])) return text
+  const body = lines.map(l=>l.replace(/^\d+: /,""))
+  const hits = body.flatMap((s,i)=>new RegExp("^ *(?:async )?def "+symbol+"\\(").test(s)?[i]:[])
+  if (hits.length !== 1 || body.some(s=>/^\s*\t/.test(s))) return text
+  const i=hits[0], indent=body[i].search(/\S/)
+  let end=i+1
+  while (end<body.length && (!body[end].trim() || body[end].search(/\S/)>indent || /^\s*\)/.test(body[end]))) end++
+  if (end-i > lines.length*0.7) return text
+  return [lines[0],"[UTK excerpt: "+symbol+" only. Read a narrower range or use UTK_RAW for surrounding code.]",
+    ...lines.slice(Math.max(1,i-3),end)].join("\n")
+}
+
+export function optimize(e,goal,pressure) {
+  const tools=e.tools||{}
+  // Stable order and a fixed palette for a given user request.
+  if (/\b(?:read[ -]only|no edits)\b/i.test(goal) && !goal.includes("UTK_RAW")) {
+    for (const k of ["edit","write","apply_patch","multiedit"]) delete tools[k]
+  }
+  if (/\b(read.only|no edits|inspect)\b/i.test(goal) && !/UTK_RAW|\b(?:image|browser|web|network|search online|delegate|agent|edit file|write file)\b/i.test(goal)) {
+    for (const k of Object.keys(tools)) {
+      if (/^(?:webfetch|websearch|browser|image|task|subagent|delegate_task|todowrite|todo)$/.test(k)) delete tools[k]
+    }
+  }
+  e.tools=Object.fromEntries(Object.keys(tools).sort().map(k=>[k,tools[k]]))
+  if (/UTK_RAW/.test(goal)) return
+  const reads=new Set()
+  for (const m of e.messages) if (m.role==="tool") {
+    m.content=m.content.map(p=>{
+      if (p.name!=="read" || p.result?.type!=="text") return p
+      const text=p.result.value
+      if (reads.has(text)) return p
+      reads.add(text)
+      const value=focus(text,goal,pressure ? 40 : 75)
+      return value===text ? p : {...p,result:{...p.result,value}}
+    })
+  }
+}
+
+export function automation(limit = 100000, options={}) {
   const sessions = new Map()
   const state = id => {
     if (!sessions.has(id)) {
@@ -164,14 +207,36 @@ export function automation(limit = 100000) {
     if (!input || typeof input !== "object") return
     for (const key of ["prompt","task"]) {
       if (typeof input[key] !== "string") continue
-      const value = brief(input[key])
+      let value = brief(input[key])
+      const records=state(event.sessionID).records
+      // A parent explicitly passes only selected, locally observed passing summaries.
+      if (records && typeof value==="string" && !/UTK_RAW|verbatim/i.test(value)) value=value.replace(/\[UTK_SHARE:([\w-]+)\]/g,
+        (token,id)=>records.get(id) || token)
       if (value !== input[key]) event.input = {...event.input,[key]:value}
     }
   }
   function after(e) {
     if (!e.sessionID || e.codemode) return
     const s = state(e.sessionID)
+    // A full-file result can trigger host compaction before the next context hook.
+    // Only narrow an unbounded read explicitly scoped to a named symbol.
+    if (options.experimentalFocus===true && e.tool==="read" && s.goal && e.status==="completed" && !e.input?.offset && !e.input?.limit &&
+        Array.isArray(e.result?.content)) {
+      e.result={...e.result,content:e.result.content.map(p=>p.type==="text" && p.text.length>24000
+        ? {...p,text:focus(p.text,s.goal)} : p)}
+    }
     const failed = e.status === "error" || Number(e.result?.metadata?.exit ?? e.result?.exit ?? 0) !== 0
+    if (e.tool==="shell" && e.status==="completed" && !failed && e.id &&
+        /^python -m pytest\b[^;&|<>\n]*$/.test(e.input?.command||"")) {
+      const summary=e.result?.content?.find(p=>p.type==="text")?.text?.trim().split("\n").at(-1)
+      if (/^=*\s*\d+ passed in [\d.]+s\s*=*$/.test(summary||"")) {
+        s.records ??= new Map()
+        s.records.set(e.id,"Prior pytest observation "+e.id+": "+summary.trim()+". Recheck after changes.")
+        const part=e.result.content.find(p=>p.type==="text")
+        part.text+="\n[UTK: include [UTK_SHARE:"+e.id+"] in a delegate brief to share this test summary.]"
+        if (s.records.size>8) s.records.delete(s.records.keys().next().value)
+      }
+    }
     const signature = JSON.stringify([e.tool,e.input])
     if (signature.length > 65536) return
     const same = s.recent.filter(r=>r.signature === signature)
@@ -187,6 +252,7 @@ export function automation(limit = 100000) {
     const request = [...e.messages].reverse().find(m=>m.role==="user")
     const goal = request?.content?.filter(p=>p.type==="text").map(p=>p.text).join("\n")
     const skill = route(goal)
+    if (options.experimentalFocus===true) optimize(e,goal||"",limit>0 && JSON.stringify(e.messages).length>limit*3)
     if (skill && e.tools?.skill && e.system?.some(p=>p.text?.includes("<id>"+skill+"</id>")))
       e.tools.skill.description += "\nSuggested workflow if consistent with the request: "+skill+"."
     // Approximate the active context when provider accounting is unavailable.
@@ -203,15 +269,31 @@ export function automation(limit = 100000) {
     }
     trimContext(e)
   }
-  return {before,after,context,usage:id=>state(id).tokens}
+  function prompt(e) {
+    const text=e.prompt?.text||""
+    state(e.sessionID).goal=text.length<=1000 ? text : ""
+    state(e.sessionID).simple = !e.prompt?.files?.length && text.length<=300 &&
+      /^(?:summarize|translate|rephrase|classify|format)\b/i.test(text) && !/\b(?:model|provider|confidential|secret)\b/i.test(text)
+  }
+  function resolve(e) {
+    // A local route must be explicitly configured for a specific source model.
+    if (e.kind!=="primary" || !options.localModel || !state(e.sessionID).simple ||
+        options.fromModel!==e.model.providerID+"/"+e.model.id) return
+    e.model={providerID:"ollama",id:options.localModel}
+  }
+  return {before,after,context,prompt,resolve,usage:id=>state(id).tokens}
 }
 
 export default {
   id: "utk",
   async setup(ctx) {
-    const auto = automation(ctx.options?.contextBudget ?? 100000)
+    const auto = automation(ctx.options?.contextBudget ?? 100000,ctx.options)
     if (ctx.session) {
       await ctx.session.hook("context", auto.context)
+      await ctx.session.hook("prompt",auto.prompt)
+      if(ctx.options?.localModel && ctx.options?.fromModel) {
+        await ctx.session.hook("experimental.model.resolve",auto.resolve)
+      }
       await ctx.tool.hook("execute.before", auto.before)
     }
     await ctx.tool.hook("execute.after", event => {

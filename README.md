@@ -1,5 +1,9 @@
 # UTK — Ultimate Token Killer
 
+## v0.4 experiment
+
+Keep the default settings for now. The experimental OpenCode filters cut token use but missed two of four answers. See [benchmark and options](v04.md).
+
 ## v0.3 preview
 
 [Download the plugin](https://github.com/ASVLCII/UTK/releases/download/v0.3.0/UTK-0.3.zip) or use the source directly. UTK runs independently of [ASkills](https://github.com/ASVLCII/ASkills).
