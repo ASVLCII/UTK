@@ -1,0 +1,8 @@
+[
+  {"fixture":"pytest","mode":"raw","bytes":11230,"variant":"low","tokens":{"input":9767,"output":11,"reasoning":66,"cache":{"read":1792,"write":0}},"answer":"E17,8,7,W09,3","cost":0},
+  {"fixture":"pytest","mode":"utk","bytes":143,"variant":"low","tokens":{"input":6386,"output":12,"reasoning":82,"cache":{"read":1792,"write":0}},"answer":"E17,8,7,W09,3","cost":0},
+  {"fixture":"mixed","mode":"raw","bytes":6670,"variant":"low","tokens":{"input":8567,"output":11,"reasoning":74,"cache":{"read":1792,"write":0}},"answer":"E17,8,7,W09,3","cost":0},
+  {"fixture":"mixed","mode":"utk","bytes":143,"variant":"low","tokens":{"input":242,"output":12,"reasoning":68,"cache":{"read":7936,"write":0}},"answer":"E17,8,7,W09,3","cost":0},
+  {"fixture":"control","mode":"raw","bytes":4270,"variant":"low","tokens":{"input":8087,"output":15,"reasoning":1,"cache":{"read":1792,"write":0}},"answer":"E17, 8, 7, W09, 3","cost":0},
+  {"fixture":"control","mode":"utk","bytes":4270,"variant":"low","tokens":{"input":8087,"output":15,"reasoning":78,"cache":{"read":1792,"write":0}},"answer":"E17, 8, 7, W09, 3","cost":0}
+]

@@ -1,0 +1,10 @@
+[
+{"run":"click-a","steps":8,"usage":{"input":18249,"output":1163,"reasoning":163,"cache":{"read":99584,"write":0}},"total":119159,"compressedCalls":0},
+{"run":"click-b","steps":7,"usage":{"input":10708,"output":1125,"reasoning":176,"cache":{"read":70656,"write":0}},"total":82665,"compressedCalls":1},
+{"run":"jinja-a","steps":6,"usage":{"input":13443,"output":610,"reasoning":135,"cache":{"read":55296,"write":0}},"total":69484,"compressedCalls":0},
+{"run":"jinja-b","steps":9,"usage":{"input":9290,"output":890,"reasoning":364,"cache":{"read":91648,"write":0}},"total":102192,"compressedCalls":1},
+{"run":"attrs-a","steps":7,"usage":{"input":30239,"output":684,"reasoning":480,"cache":{"read":142848,"write":0}},"total":174251,"compressedCalls":0},
+{"run":"attrs-b","steps":9,"usage":{"input":13191,"output":989,"reasoning":329,"cache":{"read":109824,"write":0}},"total":124333,"compressedCalls":1},
+{"run":"werkzeug-a","steps":6,"usage":{"input":13510,"output":1124,"reasoning":308,"cache":{"read":61696,"write":0}},"total":76638,"compressedCalls":0},
+{"run":"werkzeug-b","steps":9,"usage":{"input":11851,"output":1412,"reasoning":117,"cache":{"read":96768,"write":0}},"total":110148,"compressedCalls":2}
+]

@@ -1,0 +1,6 @@
+{
+  "name": "utk",
+  "version": "0.3.0",
+  "description": "Ultimate Token Killer: selective context, compact logs and repeated-work detection.",
+  "skills": "./skills/"
+}
