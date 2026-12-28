@@ -1,6 +1,8 @@
 # Automatic UTK pilot
 
-Eight fresh OpenCode 2.6.7 sessions, free DeepSeek V4.1 Flash, low. A is baseline and B has the project hook. Same prompts within pairs, no UTK instruction. The shared skill remained discoverable. All four B test outputs contained UTK markers. The installed version subsequently narrowed command matching to direct invocations.
+The hook runs used **20.5% fewer tokens** including cached input (393,850 to 313,142). Model choices and caching varied. Paid savings were unmeasured.
+
+Eight fresh OpenCode 2.6.7 sessions used free DeepSeek V4.1 Flash on low. Each prompt ran once per condition without UTK instructions. Both could discover the skill. Only B used the project hook. Each pair used identical prompts. All four B outputs showed UTK markers. Later versions narrowed matching to direct commands.
 
 | Run | Steps | Fresh | Cache read | Output | Reasoning | Total |
 |---|---:|---:|---:|---:|---:|
@@ -13,7 +15,7 @@ Eight fresh OpenCode 2.6.7 sessions, free DeepSeek V4.1 Flash, low. A is baselin
 |signA|4|14395|31232|485|122|46234|
 |signB|4|8148|36096|480|283|45007|
 
-393,850 to 313,142 (20.5% fewer). One trial per condition. Includes repeated cached input. No paid savings measured. Baseline ran pytest twice on MarkupSafe and packaging. ItsDangerous baseline used 256 individual cases versus one combined case. Differences include model decisions and cache effects. Verbose tests favor compression.
+Baseline ran pytest twice on MarkupSafe and packaging. ItsDangerous baseline used 256 individual cases versus one combined case. Verbose tests favor compression.
 
 ## Prompts
 
