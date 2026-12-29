@@ -1,0 +1,1191 @@
+{
+  "model": "openai/gpt-6-luna",
+  "variant": "low",
+  "method": "Same prompts, commits and targeted large_checks.py as large-results.json. Fresh copies. l2 removed conflicting search instructions and changed skill hints. l3 tried a general output reminder. l4 replaced it with patch feedback. l5 added Python list guidance. l6 is the final independent rerun. Plain disables UTK, focus enables experimentalFocus, batch adds experimentalBatch. Total sums assistant input, output, reasoning and cache. Status is host outcome. Both l5 Jinja attempts passed but all three final Jinja runs failed. Use only matched passing tasks for savings.",
+  "runs": [
+    {
+      "n": "click-l2-focus",
+      "status": "succeeded",
+      "total": 88158,
+      "session": {
+        "input": 24876,
+        "output": 541,
+        "reasoning": 0,
+        "cache": {
+          "read": 62741,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "read",
+          "read",
+          "grep"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "n": "click-l2-plain",
+      "status": "succeeded",
+      "total": 143252,
+      "session": {
+        "input": 18727,
+        "output": 617,
+        "reasoning": 0,
+        "cache": {
+          "read": 123908,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "read"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [
+          "skill"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "n": "click-l2-batch",
+      "status": "succeeded",
+      "total": 88840,
+      "session": {
+        "input": 25578,
+        "output": 519,
+        "reasoning": 0,
+        "cache": {
+          "read": 62743,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "n": "flask-l2-batch",
+      "status": "succeeded",
+      "total": 82620,
+      "session": {
+        "input": 19576,
+        "output": 364,
+        "reasoning": 0,
+        "cache": {
+          "read": 62680,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "n": "flask-l2-focus",
+      "status": "succeeded",
+      "total": 99950,
+      "session": {
+        "input": 22093,
+        "output": 511,
+        "reasoning": 0,
+        "cache": {
+          "read": 77346,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "read",
+          "read",
+          "grep"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "n": "flask-l2-plain",
+      "status": "succeeded",
+      "total": 110217,
+      "session": {
+        "input": 24298,
+        "output": 429,
+        "reasoning": 44,
+        "cache": {
+          "read": 85446,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "glob",
+          "glob"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "n": "jinja-l2-plain",
+      "status": "succeeded",
+      "total": 285738,
+      "session": {
+        "input": 16921,
+        "output": 998,
+        "reasoning": 57,
+        "cache": {
+          "read": 267762,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "patch"
+        ],
+        [
+          "patch"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": false
+    },
+    {
+      "n": "jinja-l2-batch",
+      "status": "succeeded",
+      "total": 183641,
+      "session": {
+        "input": 21625,
+        "output": 844,
+        "reasoning": 0,
+        "cache": {
+          "read": 161172,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "read",
+          "grep",
+          "read"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": false
+    },
+    {
+      "n": "jinja-l2-focus",
+      "status": "succeeded",
+      "total": 151903,
+      "session": {
+        "input": 28901,
+        "output": 709,
+        "reasoning": 0,
+        "cache": {
+          "read": 122293,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "read",
+          "read",
+          "grep"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": false
+    },
+    {
+      "n": "jinja-l3-focus",
+      "status": "succeeded",
+      "total": 240374,
+      "session": {
+        "input": 19500,
+        "output": 1201,
+        "reasoning": 0,
+        "cache": {
+          "read": 219673,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read",
+          "glob"
+        ],
+        [
+          "read",
+          "read",
+          "grep"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [
+          "patch"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": false
+    },
+    {
+      "n": "jinja-l3-batch",
+      "status": "succeeded",
+      "total": 191754,
+      "session": {
+        "input": 30124,
+        "output": 736,
+        "reasoning": 0,
+        "cache": {
+          "read": 160894,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": false
+    },
+    {
+      "n": "flask-l3-batch",
+      "status": "succeeded",
+      "total": 64656,
+      "session": {
+        "input": 19553,
+        "output": 340,
+        "reasoning": 0,
+        "cache": {
+          "read": 44763,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "n": "flask-l3-focus",
+      "status": "succeeded",
+      "total": 124169,
+      "session": {
+        "input": 17699,
+        "output": 447,
+        "reasoning": 0,
+        "cache": {
+          "read": 106023,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "n": "click-l3-focus",
+      "status": "succeeded",
+      "total": 92850,
+      "session": {
+        "input": 14307,
+        "output": 514,
+        "reasoning": 0,
+        "cache": {
+          "read": 78029,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "n": "click-l3-batch",
+      "status": "succeeded",
+      "total": 129679,
+      "session": {
+        "input": 28164,
+        "output": 567,
+        "reasoning": 138,
+        "cache": {
+          "read": 100810,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "n": "jinja-l4-focus",
+      "status": "succeeded",
+      "total": 174988,
+      "session": {
+        "input": 25260,
+        "output": 605,
+        "reasoning": 0,
+        "cache": {
+          "read": 149123,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "read"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": false
+    },
+    {
+      "n": "jinja-l4-batch",
+      "status": "succeeded",
+      "total": 140024,
+      "session": {
+        "input": 29424,
+        "output": 628,
+        "reasoning": 0,
+        "cache": {
+          "read": 109972,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read",
+          "grep"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": false
+    },
+    {
+      "n": "jinja-l5-focus",
+      "status": "succeeded",
+      "total": 268676,
+      "session": {
+        "input": 31139,
+        "output": 958,
+        "reasoning": 0,
+        "cache": {
+          "read": 236579,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "read",
+          "read",
+          "grep"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [
+          "patch"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "n": "jinja-l5-batch",
+      "status": "succeeded",
+      "total": 142941,
+      "session": {
+        "input": 19333,
+        "output": 587,
+        "reasoning": 0,
+        "cache": {
+          "read": 123021,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "n": "jinja-l6-focus",
+      "status": "succeeded",
+      "total": 179350,
+      "session": {
+        "input": 28909,
+        "output": 1070,
+        "reasoning": 0,
+        "cache": {
+          "read": 149371,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": false
+    },
+    {
+      "n": "jinja-l6-batch",
+      "status": "succeeded",
+      "total": 80986,
+      "session": {
+        "input": 28571,
+        "output": 605,
+        "reasoning": 0,
+        "cache": {
+          "read": 51810,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read",
+          "grep"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": false
+    },
+    {
+      "n": "jinja-l6-plain",
+      "status": "succeeded",
+      "total": 245494,
+      "session": {
+        "input": 34715,
+        "output": 705,
+        "reasoning": 206,
+        "cache": {
+          "read": 209868,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": false
+    },
+    {
+      "n": "flask-l6-plain",
+      "status": "succeeded",
+      "total": 72253,
+      "session": {
+        "input": 21292,
+        "output": 422,
+        "reasoning": 0,
+        "cache": {
+          "read": 50539,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read",
+          "glob"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "n": "flask-l6-focus",
+      "status": "succeeded",
+      "total": 81558,
+      "session": {
+        "input": 15346,
+        "output": 465,
+        "reasoning": 109,
+        "cache": {
+          "read": 65638,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "read",
+          "read",
+          "grep"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "n": "flask-l6-batch",
+      "status": "succeeded",
+      "total": 64729,
+      "session": {
+        "input": 19575,
+        "output": 369,
+        "reasoning": 0,
+        "cache": {
+          "read": 44785,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "n": "click-l6-batch",
+      "status": "succeeded",
+      "total": 142577,
+      "session": {
+        "input": 19427,
+        "output": 552,
+        "reasoning": 199,
+        "cache": {
+          "read": 122399,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "n": "click-l6-plain",
+      "status": "succeeded",
+      "total": 170997,
+      "session": {
+        "input": 30217,
+        "output": 538,
+        "reasoning": 175,
+        "cache": {
+          "read": 140067,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "read"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "n": "click-l6-focus",
+      "status": "succeeded",
+      "total": 74596,
+      "session": {
+        "input": 21443,
+        "output": 469,
+        "reasoning": 174,
+        "cache": {
+          "read": 52510,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": true
+    }
+  ]
+}

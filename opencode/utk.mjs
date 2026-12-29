@@ -126,7 +126,7 @@ function numbered(lines) {
 }
 
 // Rebuild references from this request only. No cross-session file cache.
-export function trimContext(ctx) {
+export function trimContext(ctx,focused=false) {
   const seen = new Map(), calls = new Map(), ranges = new Map()
   // Keep discovery and explicit invocation. Never edit instructions outside the catalog.
   for (const part of ctx.system || []) {
@@ -136,7 +136,7 @@ export function trimContext(ctx) {
       catalog.replace(/<skill>\s*<id>([\w:.-]+)<\/id>\s*<name>\1<\/name>\s*<description>([^<]*)<\/description>\s*<\/skill>/g,
         (_, id, desc) => id + " — " + desc.trim()))
   }
-  if (ctx.tools?.read) ctx.tools.read.description += "\nSearch first. Read relevant ranges. Reuse unchanged results. Batch independent checks. Load only needed skills. Repeat to verify changes."
+  if (!focused && ctx.tools?.read) ctx.tools.read.description += "\nSearch first. Read relevant ranges. Reuse unchanged results. Batch independent checks. Load only needed skills. Repeat to verify changes."
   for (const id of ["task","delegate_task","subagent"]) {
     if (ctx.tools?.[id]) ctx.tools[id].description += "\nSend only goal, constraints, paths, unresolved evidence and return format. Omit transcripts. Keep authorization limits."
   }
@@ -239,7 +239,7 @@ export function optimize(e,goal,pressure) {
         !/\b(?:web|online|browser|search online|delegate|agent|image|research|url|documentation)\b|https?:/i.test(goal) &&
         tools.read && (tools.edit || tools.apply_patch)) {
       for (const k of ["webfetch","websearch","browser","image","task","subagent","delegate_task"]) delete tools[k]
-      const hint="Batch independent lookups in one turn. Read related definitions and imports together before editing."
+      const hint="Batch independent reads. Reuse known paths and ranges. Check the requested return type and edge cases before finishing."
       if (typeof tools.read.description==="string" && !tools.read.description.includes(hint))
         tools.read={...tools.read,description:tools.read.description+"\n"+hint}
     }
@@ -294,6 +294,12 @@ export function automation(limit = 100000, options={}) {
   function after(e) {
     if (!e.sessionID || e.codemode) return
     const s = state(e.sessionID)
+    if(options.experimentalFocus && s.listOutput && e.status==="completed" &&
+       ["patch","apply_patch","edit"].includes(e.tool)){
+      const added=e.input?.patchText?.split("\n").filter(l=>l.startsWith("+")).join("\n") || e.input?.newString || ""
+      if(/\breturn\s+\([^\n]+\sfor\s+.+\sin\s+.+\)/.test(added))
+        s.pending.add("Patch check: return (x for ...) produces a generator. If this is the requested list output, use a list comprehension and update its return annotation.")
+    }
     // A full-file result can trigger host compaction before the next context hook.
     // Only narrow an unbounded read explicitly scoped to a named symbol.
     if (options.experimentalFocus===true && e.tool==="read" && s.goal && e.status==="completed" && !e.input?.offset && !e.input?.limit &&
@@ -339,14 +345,28 @@ export function automation(limit = 100000, options={}) {
         const batch=indexedBatch(options.paths||[],goal||"")
         if(batch.length && e.tools?.read){
           const read=e.tools.read
-          e.tools.read={...read,description:(read.description||"")+"\nPath hints only: "+JSON.stringify(batch)+". Locate symbols with grep before reading large files. Use offset and limit for missing ranges. Recheck edited lines as needed."}
+          e.tools.read={...read,description:(read.description||"")+"\nTracked paths: "+JSON.stringify(batch)+". Use directly when relevant."}
         }
         optimize(e,goal||"",pressure)
         if(pressure || size>8192) reuseHistory(e.messages)
         skipTrim=size<4096 && !pressure
       } else return
     }
-    if (skill && e.tools?.skill && e.system?.some(p=>p.text?.includes("<id>"+skill+"</id>")))
+    const focused=options.experimentalFocus===true && !/UTK_RAW|verbatim/i.test(goal||"")
+    s.listOutput=focused && /\b(?:return(?:s|ing)?|into|produce(?:s)?)\s+(?:a\s+)?list\b/i.test(goal||"")
+    if(s.listOutput && /\.py\b|\bpython\b/i.test(goal)){
+      for(const name of ["patch","apply_patch","edit"]){
+        const tool=e.tools?.[name]
+        const hint="For this Python list request, use a concrete list comprehension [x for x in items] and list return annotation. A generator expression or yield will fail the list contract."
+        if(tool && !tool.description?.includes(hint)) e.tools[name]={...tool,description:(tool.description||"")+"\n"+hint}
+      }
+    }
+    if(focused && e.tools?.skill){
+      const tool=e.tools.skill
+      const hint="Load required skills together when independent. Reuse instructions already in context. Skip unrelated workflows."
+      if(!tool.description?.includes(hint)) e.tools.skill={...tool,description:(tool.description||"")+"\n"+hint}
+    }
+    if (!focused && skill && e.tools?.skill && e.system?.some(p=>p.text?.includes("<id>"+skill+"</id>")))
       e.tools.skill.description += "\nSuggested workflow if consistent with the request: "+skill+"."
     // Approximate the active context when provider accounting is unavailable.
     const estimate = Math.ceil(JSON.stringify([e.system,e.messages,e.tools]).length/4)
@@ -360,7 +380,7 @@ export function automation(limit = 100000, options={}) {
         s.pending.clear()
       }
     }
-    if(!skipTrim) trimContext(e)
+    if(!skipTrim) trimContext(e,focused)
   }
   function prompt(e) {
     const text=e.prompt?.text||""
