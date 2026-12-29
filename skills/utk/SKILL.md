@@ -1,9 +1,11 @@
 ---
 name: utk
-description: Use for "utk stats", UTK usage and savings reports, noisy tests, builds, repeated tool calls, long handoffs or token-budgeted work.
+description: Use for "utk stats", "utk dashboard", "utk report", noisy tests, builds, repeated tool calls, long handoffs or token-budgeted work.
 ---
 
 # Ultimate Token Killer
+
+For `utk dashboard` or `utk report`, run the matching command and link the printed file. If the launcher is missing, invoke `python <this skill directory>/scripts/utk.py` with the same subcommand. The dashboard opens locally. Keep all scripts and the HTML template together.
 
 For `utk stats`, run `python <this skill directory>/scripts/utk.py stats` and show the report. Keep missing values unavailable. Only supply rates or throughput the user provided or measured.
 

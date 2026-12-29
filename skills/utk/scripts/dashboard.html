@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UTK · Usage</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101619;color:#edf4ef;font:15px/1.5 system-ui;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:5vw 4vw}header,section{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-1px}h2{font-size:17px}b{color:#79e6be;letter-spacing:2px}
+p,small,th{color:#acbdc4}select{font:inherit;background:#212d32;color:inherit;padding:8px;border:1px solid #415257;border-radius:8px}
+article{background:#192226;padding:20px;border-radius:14px;margin:20px 0;overflow:auto}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-top:24px}
+#cards article{margin:0;padding:15px}strong{font-size:clamp(19px,2.1vw,28px);display:block}
+#plot{display:flex;height:215px;gap:6px;margin:22px 0;align-items:end;border-bottom:1px solid #425257;background:repeating-linear-gradient(0deg,transparent 0 52px,#273337 52px 53px)}
+button{border:0;background:#79e6be;flex:1;min-width:3px;border-radius:4px 4px 0 0;cursor:pointer}button:hover,button:focus{outline:2px solid white}
+table{width:100%;white-space:nowrap;border-collapse:collapse;text-align:right}td,th{padding:10px;border-bottom:1px solid #304045}td:first-child,th:first-child{text-align:left}th{font-weight:500}small{display:block;margin-top:12px}
+</style>
+<main><header><div><b>UTK / LOCAL</b><h1>Usage overview</h1><p id="dates"></p></div><select id="period" aria-label="Period"></select></header>
+<div id="cards"></div>
+<article><section><h2>Daily activity</h2><select id="metric" aria-label="Chart metric"><option value="1">Tokens used</option><option value="2">Reported cost</option><option value="3">Context checks</option><option value="4">Estimated tokens avoided</option></select></section>
+<div id="plot"></div><section><p id="start"></p><output id="detail"></output><p id="end"></p></section></article>
+<article><h2>Daily breakdown</h2><table><thead><tr><th>Date</th><th>Tokens</th><th>Cost</th><th>Checks</th><th>Est. tokens avoided</th></tr></thead><tbody id="daily"></tbody></table></article>
+<p id="notes"></p><small>OpenCode · All projects · Includes cache · Today is partial. Run utk dashboard again to refresh.</small>
+<small>Daily usage is calculated from successive snapshots. Estimates cover recorded context checks only, using four characters per token. Orange bars indicate added overhead. Missing data appears as —. Actual savings require a baseline.</small></main>
+<script>
+const [rows,rate,speed]=/*DATA*/;
+const el=id=>document.getElementById(id)
+const fmt=(x,i)=>x==null?'—':(i===2?'$':'')+x.toLocaleString('en-US',{maximumFractionDigits:i===2?5:1})
+for(const n of [1,7,14,28])if(n<=rows.length)el('period').add(new Option(n===1?'Today':'Last '+n+' days',n))
+el('period').value=rows.length
+function render(){
+ const data=rows.slice(0,+el('period').value),k=+el('metric').value
+ const sum=i=>data.some(r=>r[i]==null)&&i!==4?null:data.every(r=>r[i]==null)?null:data.reduce((s,r)=>s+(r[i]??0),0)
+ const saved=sum(4),first=data.at(-1)[0],last=data[0][0]
+ el('dates').textContent=first+' — '+last
+ el('start').textContent=first
+ el('end').textContent=last
+ el('cards').innerHTML=['Tokens used','Reported cost','Context checks','Est. tokens avoided'].map((name,i)=>'<article><p>'+name+'</p><strong>'+fmt(sum(i+1),i+1)+'</strong></article>').join('')
+ el('daily').innerHTML=data.map(r=>'<tr>'+r.map((v,i)=>'<td>'+(i?fmt(v,i):v)+'</td>').join('')+'</tr>').join('')
+ const peak=Math.max(1,...data.map(r=>Math.abs(r[k])))
+ el('plot').replaceChildren()
+ el('detail').textContent=data.every(r=>r[k]==null)?'No measurements':'Select a bar for details'
+ for(const row of data.reverse()){
+   const value=row[k],bar=document.createElement('button')
+   bar.style.height=Math.max(1,Math.abs(value)/peak*100)+'%'
+   if(value==null||value===0)bar.style.background='#536267'
+   else if(value<0)bar.style.background='#f59b68'
+   bar.title=row[0]+' · '+fmt(value,k)
+   bar.setAttribute('aria-label',bar.title)
+   bar.onclick=bar.onfocus=bar.onmouseenter=()=>el('detail').textContent=bar.title
+   el('plot').append(bar)
+ }
+ el('notes').textContent=saved==null?'No UTK measurements for this period.':'Estimated input cost avoided '+(rate==null?'—':fmt(saved*rate/1e6,2))+' · Estimated input time avoided '+(speed?fmt(saved/speed,1)+'s':'—')
+}
+el('period').onchange=el('metric').onchange=render
+render()
+</script></html>

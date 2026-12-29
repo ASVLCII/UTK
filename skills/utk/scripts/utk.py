@@ -75,11 +75,11 @@ def stats(directory, usage, rate=None, speed=None):
     print("Compression estimate only. Negative means added overhead.")
 
 
-def today_usage():
+def today_usage(days=0):
     cli = shutil.which("opencode")
     if cli:
         try:
-            out = subprocess.run([cli, "stats", "--days", "0", "--cost", "--json"],
+            out = subprocess.run([cli, "stats", "--days", str(days), "--cost", "--json"],
                                  capture_output=True, timeout=10, check=True)
             data = json.loads(out.stdout)
             t = data["tokens"]
@@ -94,19 +94,29 @@ def today_usage():
 def main():
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="mode", required=True)
-    report = sub.add_parser("stats")
-    report.add_argument("--rate", type=float, help="effective USD per million input tokens")
-    report.add_argument("--speed", type=float, help="measured input tokens per second")
+    for mode in ("stats", "report", "dashboard"):
+        report = sub.add_parser(mode)
+        report.add_argument("--rate", type=float, help="effective USD per million input tokens")
+        report.add_argument("--speed", type=float, help="measured input tokens per second")
+        if mode != "stats":
+            report.add_argument("--weeks", type=int, choices=(1, 2, 4), default=2)
+            report.add_argument("--output", type=Path)
+        if mode == "dashboard":
+            report.add_argument("--no-open", action="store_true")
     for mode in ("read", "audit"):
         sub.add_parser(mode).add_argument("file", type=Path)
     sub.add_parser("run").add_argument("cmd", nargs=argparse.REMAINDER)
     args = parser.parse_args()
-    if args.mode == "stats":
+    if args.mode in ("stats", "dashboard", "report"):
         if args.rate is not None and (not math.isfinite(args.rate) or args.rate < 0):
             parser.error("rate must be nonnegative")
         if args.speed is not None and (not math.isfinite(args.speed) or args.speed <= 0):
             parser.error("speed must be positive")
-        return stats(Path.home() / ".utk", today_usage(), args.rate, args.speed)
+        root = Path.home() / ".utk"
+        if args.mode == "stats":
+            return stats(root, today_usage(), args.rate, args.speed)
+        from utk_reports import export
+        return export(root, args, today_usage)
     status = 0
     if args.mode == "audit":
         with args.file.open(encoding="utf8") as f:
