@@ -1,4 +1,24 @@
-// OpenCode v2. No disk cache and no mutations to commands or user messages.
+import {appendFileSync, mkdirSync} from "node:fs"
+import {homedir} from "node:os"
+import {join} from "node:path"
+
+// Count only serialized context size changes. Never persist the serialized text.
+export function measuredContext(transform,dir=join(homedir(),".utk")){
+  return event=>{
+    const size=()=>JSON.stringify([event.system,event.messages,event.tools]).length
+    let before
+    try { before=size() } catch { return transform(event) }
+    const result=transform(event)
+    try {
+      const now=new Date()
+      const day=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-")
+      const delta=before-size()
+      mkdirSync(dir,{recursive:true,mode:0o700})
+      appendFileSync(join(dir,day+".log"),delta+"\n",{mode:0o600})
+    } catch { /* Statistics must never block a request. */ }
+    return result
+  }
+}
 import {execFileSync} from "node:child_process"
 import {isAbsolute} from "node:path"
 
@@ -470,7 +490,7 @@ export default {
     const paths=opts.experimentalFocus!==false && opts.experimentalBatch===true ? projectIndex(opts.repoRoot || ctx.directory) : []
     const auto = automation(opts.contextBudget ?? 100000,{...opts,paths})
     if (ctx.session) {
-      await ctx.session.hook("context", auto.context)
+      await ctx.session.hook("context", opts.stats===false ? auto.context : measuredContext(auto.context))
       await ctx.session.hook("prompt",auto.prompt)
       if(ctx.options?.localModel && ctx.options?.fromModel) {
         await ctx.session.hook("experimental.model.resolve",auto.resolve)

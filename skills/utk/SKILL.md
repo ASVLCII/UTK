@@ -1,9 +1,11 @@
 ---
 name: utk
-description: Use Ultimate Token Killer to reduce context use during noisy tests, builds, repeated tool calls, long handoffs or token-budgeted work.
+description: Use for "utk stats", UTK usage and savings reports, noisy tests, builds, repeated tool calls, long handoffs or token-budgeted work.
 ---
 
 # Ultimate Token Killer
+
+For `utk stats`, run `python <this skill directory>/scripts/utk.py stats` and show the report. Keep missing values unavailable. Only supply rates or throughput the user provided or measured.
 
 Start with the smallest check that could change the decision. Before adding code, look for an existing feature, setting or library that meets the need. Read its actual caller and check behavior.
 

@@ -2,6 +2,9 @@
 import argparse
 import collections
 import json
+import datetime
+import math
+import shutil
 import re
 import subprocess
 import sys
@@ -46,13 +49,64 @@ def audit(events):
                                   for k, v in calls.items() if v > 1]}
 
 
+def stats(directory, usage, rate=None, speed=None):
+    day = datetime.date.today().isoformat()
+    print(f"UTK stats | {day} | OpenCode, all projects")
+    if usage is None:
+        print("Tokens used and reported cost unavailable")
+    else:
+        t = usage["tokens"]
+        total = sum(t[k] for k in ("input", "output", "reasoning")) + sum(t["cache"][k] for k in ("read", "write"))
+        print(f"Tokens used (including cache)  {total:,}")
+        print(f"OpenCode reported cost         ${usage['cost']:,.4f}")
+    try:
+        lines = (directory / (day + ".log")).read_text(encoding="ascii").splitlines()
+    except FileNotFoundError:
+        lines = []
+    counts = [int(s) for s in lines if re.fullmatch(r"-?\d{1,15}", s)]
+    if not counts:
+        print("No UTK measurements today. Savings unavailable.")
+        return
+    avoided = sum(counts) / 4
+    print(f"Context checks                {len(counts):,}")
+    print(f"Estimated net tokens avoided  {avoided:,.0f}")
+    print("Estimated input cost avoided  " + (f"${avoided*rate/1e6:,.5f}" if rate is not None else "unavailable (need --rate)"))
+    print("Estimated input time avoided  " + (f"{avoided/speed:,.2f}s" if speed else "unavailable (need --speed)"))
+    print("Compression estimate only. Negative means added overhead.")
+
+
+def today_usage():
+    cli = shutil.which("opencode")
+    if cli:
+        try:
+            out = subprocess.run([cli, "stats", "--days", "0", "--cost", "--json"],
+                                 capture_output=True, timeout=10, check=True)
+            data = json.loads(out.stdout)
+            t = data["tokens"]
+            values = [data["cost"], t["input"], t["output"], t["reasoning"], t["cache"]["read"], t["cache"]["write"]]
+            if all(isinstance(v, (float, int)) and math.isfinite(v) for v in values):
+                return data
+        except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError):
+            pass
+    return None
+
+
 def main():
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="mode", required=True)
+    report = sub.add_parser("stats")
+    report.add_argument("--rate", type=float, help="effective USD per million input tokens")
+    report.add_argument("--speed", type=float, help="measured input tokens per second")
     for mode in ("read", "audit"):
         sub.add_parser(mode).add_argument("file", type=Path)
     sub.add_parser("run").add_argument("cmd", nargs=argparse.REMAINDER)
     args = parser.parse_args()
+    if args.mode == "stats":
+        if args.rate is not None and (not math.isfinite(args.rate) or args.rate < 0):
+            parser.error("rate must be nonnegative")
+        if args.speed is not None and (not math.isfinite(args.speed) or args.speed <= 0):
+            parser.error("speed must be positive")
+        return stats(Path.home() / ".utk", today_usage(), args.rate, args.speed)
     status = 0
     if args.mode == "audit":
         with args.file.open(encoding="utf8") as f:

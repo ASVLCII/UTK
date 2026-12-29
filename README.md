@@ -1,5 +1,7 @@
 # UTK — Ultimate Token Killer
 
+Ask for `utk stats` to see today’s OpenCode usage and estimated context reduction. [Setup and limits](STATS.md)
+
 ## UTK Lite for OpenCode
 
 Use [utk-lite.mjs](opencode/utk-lite.mjs) on its own. Copy it to `~/.config/opencode/plugins/utk-lite.js`, move any existing UTK plugin outside that directory and restart OpenCode. To switch back, remove Lite and restore your original plugin.
