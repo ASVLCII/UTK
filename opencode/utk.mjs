@@ -13,8 +13,27 @@ export function projectIndex(root) {
 }
 
 export function indexedBatch(paths,goal) {
-  const words=new Set(goal.toLowerCase().match(/[a-z_][\w-]{2,}/g)||[])
-  return paths.filter(p=>words.has(p.split("/").pop().split(".")[0].toLowerCase())).slice(0,5)
+  const names=new Set(goal.toLowerCase().match(/[\w-]+\.[a-z0-9]{1,8}\b/g)||[])
+  const groups=new Map()
+  for(const path of paths){
+    const name=path.split("/").pop().toLowerCase()
+    if(!names.has(name)) continue
+    if(!groups.has(name)) groups.set(name,[])
+    groups.get(name).push(path)
+  }
+  const matches=[]
+  for(const group of groups.values()){
+    const src=group.filter(p=>p.startsWith("src/"))
+    if(group.length===1) matches.push(group[0])
+    else if(src.length===1) matches.push(src[0])
+  }
+  const parents=new Set(matches.map(p=>p.slice(0,p.lastIndexOf("/")+1)))
+  for(const group of groups.values()){
+    if(group.some(p=>matches.includes(p))) continue
+    const siblings=group.filter(p=>parents.has(p.slice(0,p.lastIndexOf("/")+1)))
+    if(siblings.length===1) matches.push(siblings[0])
+  }
+  return matches.slice(0,3)
 }
 
 // Rebuild references from visible history so host compaction cannot orphan them.
@@ -320,7 +339,7 @@ export function automation(limit = 100000, options={}) {
         const batch=indexedBatch(options.paths||[],goal||"")
         if(batch.length && e.tools?.read){
           const read=e.tools.read
-          e.tools.read={...read,description:(read.description||"")+"\nTracked path candidates (verify relevance). Read independent matches together: "+JSON.stringify(batch)}
+          e.tools.read={...read,description:(read.description||"")+"\nPath hints only: "+JSON.stringify(batch)+". Locate symbols with grep before reading large files. Use offset and limit for missing ranges. Recheck edited lines as needed."}
         }
         optimize(e,goal||"",pressure)
         if(pressure || size>8192) reuseHistory(e.messages)

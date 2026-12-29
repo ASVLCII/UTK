@@ -1,7 +1,10 @@
 import assert from "node:assert/strict"
 import {automation,indexedBatch,projectIndex,reuseHistory} from "./utk.mjs"
 const paths=["src/types.py","src/__init__.py","src/foo.py"]
-assert.deepEqual(indexedBatch(paths,"Edit types and __init__.py"),paths.slice(0,2))
+assert.deepEqual(indexedBatch([...paths,"examples/__init__.py","tests/__init__.py"],"Edit types.py and __init__.py"),paths.slice(0,2))
+assert.deepEqual(indexedBatch(paths,"Edit types and foo"),[])
+assert.deepEqual(indexedBatch(["src/a/types.py","src/b/types.py"],"Edit types.py"),[])
+assert.deepEqual(indexedBatch(["src/a/types.py","src/a/__init__.py","src/b/__init__.py"],"Edit types.py and __init__.py"),["src/a/types.py","src/a/__init__.py"])
 assert.deepEqual(projectIndex("relative"),[])
 assert.ok(projectIndex(process.cwd()).some(p=>p.endsWith("opencode/utk.mjs")))
 const result=(id,name,value)=>({id,name,type:"tool-result",result:{type:"text",value}})
