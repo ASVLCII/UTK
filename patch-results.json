@@ -1,0 +1,130 @@
+{
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "variant": "low",
+  "method": "One fresh session per project and condition on v04.md commits. plain disables UTK, final uses the enabled v0.4 experiment. Total includes input, output, reasoning and cache. All eight patches passed patch_checks.py, all four starting fixtures failed. Run python patch_checks.py PROJECT PROJECT_ROOT with dependencies installed. No upstream suites.",
+  "fixtures": {
+    "human": "Replace (gnu or binary) with binary in filesize.py base selection",
+    "url": "Replace if self._start_connect is not None: with if self._start_connect: in timeout.py"
+  },
+  "tasks": {
+    "its": "In itsdangerous.encoding add keyword-only min_length=0 to int_to_bytes. Left pad with zero bytes to that minimum. Reject lengths outside 0..8 with ValueError. Preserve default behavior.",
+    "req": "Extend requests.utils.guess_filename so a stream whose name is a pathlib.Path returns the basename as str. Preserve placeholder filtering, bytes and integer handling.",
+    "human": "Debug humanize.naturalsize. GNU mode gives wrong results at 1000 and 1024 bytes when binary=False. Fix GNU scaling without breaking decimal or binary modes.",
+    "url": "Debug urllib3 Timeout.start_connect. When monotonic starts at 0.0 a second start incorrectly succeeds. Fix the state check and preserve elapsed time behavior."
+  },
+  "suffix": " Edit only the implementation file. No shell, commits or test edits. External tests will run. Reply briefly.",
+  "runs": [
+    {
+      "n": "its-plain",
+      "status": "succeeded",
+      "t": {
+        "input": 6612,
+        "output": 358,
+        "reasoning": 551,
+        "cache": {
+          "read": 34560,
+          "write": 0
+        }
+      },
+      "total": 42081
+    },
+    {
+      "n": "its-final",
+      "status": "succeeded",
+      "t": {
+        "input": 7850,
+        "output": 353,
+        "reasoning": 486,
+        "cache": {
+          "read": 25088,
+          "write": 0
+        }
+      },
+      "total": 33777
+    },
+    {
+      "n": "human-final",
+      "status": "succeeded",
+      "t": {
+        "input": 7528,
+        "output": 371,
+        "reasoning": 267,
+        "cache": {
+          "read": 30720,
+          "write": 0
+        }
+      },
+      "total": 38886
+    },
+    {
+      "n": "human-plain",
+      "status": "succeeded",
+      "t": {
+        "input": 9744,
+        "output": 270,
+        "reasoning": 242,
+        "cache": {
+          "read": 30464,
+          "write": 0
+        }
+      },
+      "total": 40720
+    },
+    {
+      "n": "req-final",
+      "status": "succeeded",
+      "t": {
+        "input": 6710,
+        "output": 777,
+        "reasoning": 412,
+        "cache": {
+          "read": 45056,
+          "write": 0
+        }
+      },
+      "total": 52955
+    },
+    {
+      "n": "req-plain",
+      "status": "succeeded",
+      "t": {
+        "input": 9305,
+        "output": 624,
+        "reasoning": 426,
+        "cache": {
+          "read": 28416,
+          "write": 0
+        }
+      },
+      "total": 38771
+    },
+    {
+      "n": "url-plain",
+      "status": "succeeded",
+      "t": {
+        "input": 6228,
+        "output": 337,
+        "reasoning": 88,
+        "cache": {
+          "read": 32000,
+          "write": 0
+        }
+      },
+      "total": 38653
+    },
+    {
+      "n": "url-final",
+      "status": "succeeded",
+      "t": {
+        "input": 8153,
+        "output": 468,
+        "reasoning": 102,
+        "cache": {
+          "read": 37120,
+          "write": 0
+        }
+      },
+      "total": 45843
+    }
+  ]
+}
