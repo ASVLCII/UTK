@@ -1,4 +1,47 @@
 // OpenCode v2. No disk cache and no mutations to commands or user messages.
+import {execFileSync} from "node:child_process"
+import {isAbsolute} from "node:path"
+
+// One tracked-path index per plugin instance. Never read file contents here.
+export function projectIndex(root) {
+  if (!root || !isAbsolute(root)) return []
+  try {
+    return execFileSync("git",["-C",root,"ls-files","-z"],{
+      encoding:"utf8",timeout:1500,maxBuffer:4*1024*1024,stdio:["ignore","pipe","ignore"]
+    }).split("\0").filter(p=>/^[\w./-]{1,150}$/.test(p) && !/(^|\/)(vendor|dist|node_modules|\.git|\.env)(\/|$)/.test(p))
+  } catch { return [] }
+}
+
+export function indexedBatch(paths,goal) {
+  const words=new Set(goal.toLowerCase().match(/[a-z_][\w-]{2,}/g)||[])
+  return paths.filter(p=>words.has(p.split("/").pop().split(".")[0].toLowerCase())).slice(0,5)
+}
+
+// Rebuild references from visible history so host compaction cannot orphan them.
+export function reuseHistory(messages) {
+  const cache=new Map()
+  for(const m of messages) if(m.role==="tool") m.content=m.content.map(p=>{
+    if(p.result?.type!=="text" || !p.id) return p
+    const text=p.result.value
+    if(typeof text!=="string" || text.length<1024) return p
+    const read=p.name==="read" && /^Read file .+, lines \d+-\d+/.exec(text)
+    const diff=["shell","bash"].includes(p.name) && text.startsWith("diff --git ") && !text.includes("UTK_RAW")
+    if(!read && !diff) return p
+    const key=read?read[0]:text.split("\n",1)[0]
+    const base=cache.get(key)
+    if(!base){cache.set(key,{id:p.id,text});return p}
+    let value
+    if(text===base.text) value="[UTK: same output as "+base.id+"]"
+    else if(diff){
+      const a=base.text.split("\n"),b=text.split("\n")
+      let i=0,j=0
+      while(i<a.length && i<b.length && a[i]===b[i]) i++
+      while(j<Math.min(a.length,b.length)-i && a[a.length-1-j]===b[b.length-1-j]) j++
+      value="[UTK git diff vs "+base.id+": after "+i+" lines replace "+(a.length-i-j)+" lines with "+(b.length-i-j)+" lines]\n"+b.slice(i,b.length-j).join("\n")
+    }
+    return value && value.length<text.length*0.8 ? {...p,result:{...p.result,value}} : p
+  })
+}
 export function compact(text) {
   if (typeof text !== "string" || text.length < 512) return text
   const lines = text.split("\n")
@@ -266,7 +309,24 @@ export function automation(limit = 100000, options={}) {
     const request = [...e.messages].reverse().find(m=>m.role==="user")
     const goal = request?.content?.filter(p=>p.type==="text").map(p=>p.text).join("\n")
     const skill = route(goal)
-    if (options.experimentalFocus===true) optimize(e,goal||"",limit>0 && JSON.stringify(e.messages).length>limit*3)
+    let skipTrim=false
+    if (options.experimentalFocus===true && options.experimentalBatch!==true) {
+      optimize(e,goal||"",limit>0 && JSON.stringify(e.messages).length>limit*3)
+    } else if(options.experimentalFocus===true) {
+      const size=JSON.stringify(e.messages).length
+      const pressure=limit>0 && size>limit*3
+      const raw=/UTK_RAW|verbatim/i.test(goal||"")
+      if(!raw){
+        const batch=indexedBatch(options.paths||[],goal||"")
+        if(batch.length && e.tools?.read){
+          const read=e.tools.read
+          e.tools.read={...read,description:(read.description||"")+"\nTracked path candidates (verify relevance). Read independent matches together: "+JSON.stringify(batch)}
+        }
+        optimize(e,goal||"",pressure)
+        if(pressure || size>8192) reuseHistory(e.messages)
+        skipTrim=size<4096 && !pressure
+      } else return
+    }
     if (skill && e.tools?.skill && e.system?.some(p=>p.text?.includes("<id>"+skill+"</id>")))
       e.tools.skill.description += "\nSuggested workflow if consistent with the request: "+skill+"."
     // Approximate the active context when provider accounting is unavailable.
@@ -281,7 +341,7 @@ export function automation(limit = 100000, options={}) {
         s.pending.clear()
       }
     }
-    trimContext(e)
+    if(!skipTrim) trimContext(e)
   }
   function prompt(e) {
     const text=e.prompt?.text||""
@@ -301,7 +361,9 @@ export function automation(limit = 100000, options={}) {
 export default {
   id: "utk",
   async setup(ctx) {
-    const auto = automation(ctx.options?.contextBudget ?? 100000,ctx.options)
+    const opts=ctx.options||{}
+    const paths=opts.experimentalFocus && opts.experimentalBatch ? projectIndex(opts.repoRoot || ctx.directory) : []
+    const auto = automation(opts.contextBudget ?? 100000,{...opts,paths})
     if (ctx.session) {
       await ctx.session.hook("context", auto.context)
       await ctx.session.hook("prompt",auto.prompt)
