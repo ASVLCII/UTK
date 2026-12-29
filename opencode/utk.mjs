@@ -168,6 +168,20 @@ export function focus(text, goal, minLines=75) {
 
 export function optimize(e,goal,pressure) {
   const tools=e.tools||{}
+  if (!goal.includes("UTK_RAW")) {
+    if (/(?:^|[.!?\n]\s*)no shell(?:[.,!]|$)/i.test(goal)) {
+      delete tools.shell
+      delete tools.bash
+    }
+    if (/\b(?:fix|debug|implement|extend|edit|refactor|add)\b/i.test(goal) &&
+        !/\b(?:web|online|browser|search online|delegate|agent|image|research|url|documentation)\b|https?:/i.test(goal) &&
+        tools.read && (tools.edit || tools.apply_patch)) {
+      for (const k of ["webfetch","websearch","browser","image","task","subagent","delegate_task"]) delete tools[k]
+      const hint="Batch independent lookups in one turn. Read related definitions and imports together before editing."
+      if (typeof tools.read.description==="string" && !tools.read.description.includes(hint))
+        tools.read={...tools.read,description:tools.read.description+"\n"+hint}
+    }
+  }
   // Stable order and a fixed palette for a given user request.
   if (/\b(?:read[ -]only|no edits)\b/i.test(goal) && !goal.includes("UTK_RAW")) {
     for (const k of ["edit","write","apply_patch","multiedit"]) delete tools[k]

@@ -47,3 +47,14 @@ assert.match(read.result.content[0].text,/UTK excerpt/)
 const readonly={tools:{read:{},edit:{},write:{}},messages:[]}
 optimize(readonly,"read only",true)
 assert.deepEqual(Object.keys(readonly.tools),["read"])
+const editTools={read:{description:"Read file"},edit:{},grep:{},shell:{},bash:{},webfetch:{},task:{}}
+const editContext={tools:{...editTools},messages:[]}
+optimize(editContext,"Fix parser. No shell, no commits.",false)
+assert.deepEqual(Object.keys(editContext.tools),["edit","grep","read"])
+assert.match(editContext.tools.read.description,/Batch independent/)
+assert.equal(editTools.read.description,"Read file")
+for (const goal of ["Fix parser with web research","Fix parser. No shell. UTK_RAW","Explain no shell support"]) {
+  const ctx={tools:{...editTools},messages:[]}
+  optimize(ctx,goal,false)
+  assert.deepEqual(Object.keys(ctx.tools),Object.keys(editTools).sort())
+}

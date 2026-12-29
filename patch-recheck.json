@@ -1,0 +1,237 @@
+{
+  "method": "Repeat of patch-results.json with identical prompts, fixtures, model and accounting. Fresh copies and sessions. fix enables experimentalFocus. All eight passed patch_checks.py. Each turns entry lists tool calls for one assistant step. One pair per task. Plain Requests took eight turns, inflating the difference. No upstream suites.",
+  "runs": [
+    {
+      "n": "its-plain",
+      "status": "succeeded",
+      "total": 36876,
+      "t": {
+        "input": 8511,
+        "output": 349,
+        "reasoning": 368,
+        "cache": {
+          "read": 27648,
+          "write": 0
+        }
+      },
+      "turns": [
+        [
+          "glob"
+        ],
+        [
+          "read"
+        ],
+        [
+          "edit"
+        ],
+        []
+      ]
+    },
+    {
+      "n": "its-fix",
+      "status": "succeeded",
+      "total": 28452,
+      "t": {
+        "input": 5521,
+        "output": 357,
+        "reasoning": 302,
+        "cache": {
+          "read": 22272,
+          "write": 0
+        }
+      },
+      "turns": [
+        [
+          "glob"
+        ],
+        [
+          "read"
+        ],
+        [
+          "edit"
+        ],
+        []
+      ]
+    },
+    {
+      "n": "human-fix",
+      "status": "succeeded",
+      "total": 29538,
+      "t": {
+        "input": 4603,
+        "output": 268,
+        "reasoning": 347,
+        "cache": {
+          "read": 24320,
+          "write": 0
+        }
+      },
+      "turns": [
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "edit"
+        ],
+        []
+      ]
+    },
+    {
+      "n": "human-plain",
+      "status": "succeeded",
+      "total": 55717,
+      "t": {
+        "input": 11594,
+        "output": 488,
+        "reasoning": 371,
+        "cache": {
+          "read": 43264,
+          "write": 0
+        }
+      },
+      "turns": [
+        [
+          "glob",
+          "shell"
+        ],
+        [
+          "read",
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "edit"
+        ],
+        []
+      ]
+    },
+    {
+      "n": "req-fix",
+      "status": "succeeded",
+      "total": 39102,
+      "t": {
+        "input": 7330,
+        "output": 826,
+        "reasoning": 482,
+        "cache": {
+          "read": 30464,
+          "write": 0
+        }
+      },
+      "turns": [
+        [
+          "grep"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "edit",
+          "edit"
+        ],
+        [
+          "edit",
+          "edit"
+        ],
+        []
+      ]
+    },
+    {
+      "n": "req-plain",
+      "status": "succeeded",
+      "total": 88425,
+      "t": {
+        "input": 9521,
+        "output": 775,
+        "reasoning": 1841,
+        "cache": {
+          "read": 76288,
+          "write": 0
+        }
+      },
+      "turns": [
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "edit"
+        ],
+        [
+          "edit"
+        ],
+        []
+      ]
+    },
+    {
+      "n": "url-plain",
+      "status": "succeeded",
+      "total": 38388,
+      "t": {
+        "input": 6131,
+        "output": 393,
+        "reasoning": 120,
+        "cache": {
+          "read": 31744,
+          "write": 0
+        }
+      },
+      "turns": [
+        [
+          "grep",
+          "glob"
+        ],
+        [
+          "read"
+        ],
+        [
+          "edit"
+        ],
+        []
+      ]
+    },
+    {
+      "n": "url-fix",
+      "status": "succeeded",
+      "total": 28821,
+      "t": {
+        "input": 6170,
+        "output": 333,
+        "reasoning": 46,
+        "cache": {
+          "read": 22272,
+          "write": 0
+        }
+      },
+      "turns": [
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "edit"
+        ],
+        []
+      ]
+    }
+  ]
+}
