@@ -1,0 +1,434 @@
+{
+  "model": "openai/gpt-6-luna",
+  "variant": "low",
+  "method": "Same tasks, suffix, repositories and checks as economy-results.json. r2 and r3 fresh clones in opposite order. fixed enables Economy. Feedback totals are cumulative usage before each repair. All twelve final patches passed economy-check.mjs and strict NodeNext TypeScript consumer compilation. Tokens include cached input. One repeated task per project, no upstream suites.",
+  "runs": [
+    {
+      "n": "strip-indent-r2-fixed",
+      "status": "succeeded",
+      "total": 54458,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read",
+          "skill"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": []
+    },
+    {
+      "n": "strip-indent-r2-plain",
+      "status": "succeeded",
+      "total": 125247,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": [
+        {
+          "note": "stripIndent(\"   a\\n    b\") threw RangeError: maxIndent must be a non-negative integer. Expected \"a\\n b\".",
+          "total": 51924
+        }
+      ]
+    },
+    {
+      "n": "indent-string-r2-plain",
+      "status": "succeeded",
+      "total": 126591,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": [
+        {
+          "note": "indentString(\"a\\nb\",2) returned \"a\\nb\", expected \"  a\\n  b\".",
+          "total": 64016
+        }
+      ]
+    },
+    {
+      "n": "indent-string-r2-fixed",
+      "status": "succeeded",
+      "total": 47312,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": []
+    },
+    {
+      "n": "decamelize-r2-fixed",
+      "status": "succeeded",
+      "total": 70893,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read",
+          "grep"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": []
+    },
+    {
+      "n": "decamelize-r2-plain",
+      "status": "succeeded",
+      "total": 116209,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": [
+        {
+          "note": "decamelize(\"helloWorld\") returned \"HELLO_WORLD\", expected \"hello_world\".",
+          "total": 54372
+        }
+      ]
+    },
+    {
+      "n": "decamelize-r3-plain",
+      "status": "succeeded",
+      "total": 134720,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": [
+        {
+          "note": "decamelize(\"helloWorld\",{uppercase:true,separator:\"xX\"}) returned \"helloxXWORLD\", expected \"HELLOxXWORLD\".",
+          "total": 54139
+        }
+      ]
+    },
+    {
+      "n": "decamelize-r3-fixed",
+      "status": "succeeded",
+      "total": 66520,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": []
+    },
+    {
+      "n": "indent-string-r3-fixed",
+      "status": "succeeded",
+      "total": 287176,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read",
+          "skill",
+          "skill"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "patch"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [
+          "patch"
+        ],
+        [],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": [
+        {
+          "note": "indentString(\"a\\nb\",2) returned \"a\\nb\", expected \"  a\\n  b\".",
+          "total": 116313
+        },
+        {
+          "note": "indentString(\"a\\r\\n\\r\\nb\",1,{indent:\">\",skipFirstLine:true,includeEmptyLines:true}) returned \"a\\r>\\n>\\r\\n>b\", expected \"a\\r\\n>\\r\\n>b\".",
+          "total": 216776
+        }
+      ]
+    },
+    {
+      "n": "indent-string-r3-plain",
+      "status": "succeeded",
+      "total": 71592,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": []
+    },
+    {
+      "n": "strip-indent-r3-plain",
+      "status": "succeeded",
+      "total": 228086,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read",
+          "glob"
+        ],
+        [
+          "patch"
+        ],
+        [],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": [
+        {
+          "note": "stripIndent(\"   a\\n    b\") threw RangeError: maxIndent must be a non-negative integer. Expected \"a\\n b\".",
+          "total": 89925
+        },
+        {
+          "note": "stripIndent(\"   a\\n    b\") threw RangeError: maxIndent must be a non-negative integer. Expected \"a\\n b\". Still failing with omitted options.",
+          "total": 166715
+        }
+      ]
+    },
+    {
+      "n": "strip-indent-r3-fixed",
+      "status": "succeeded",
+      "total": 47870,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read",
+          "grep"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": []
+    }
+  ]
+}

@@ -281,23 +281,21 @@ export function optimize(e,goal,pressure,economy=false) {
 // Use only results still visible in this request. Never bypass a requested refresh.
 export function economize(e,goal){
   if(/UTK_RAW|verbatim|refresh|recheck|repeat|audit|review|migration|architecture/i.test(goal)) return
-  const calls=new Map(), skills=new Map(), searches=new Map(), stale=new Map()
+  const calls=new Map(), skills=new Map(), stale=new Map()
   const edit=/\b(?:edit|implement|add|fix|extend)\b/i.test(goal)
   const simple=goal.length<600 && edit && !/\b(?:debug|investigate|refactor|across)\b/i.test(goal)
   for(const m of e.messages){
-    if(m.role==="user"){ searches.clear(); stale.clear() }
+    if(m.role==="user") stale.clear()
     if(m.role==="assistant") for(const p of m.content) if(p.type==="tool-call") calls.set(p.id,p.input)
     if(m.role!=="tool") continue
     m.content=m.content.map(p=>{
       const input=calls.get(p.id),value=p.result?.value
-      if(!["read","skill","grep","glob"].includes(p.name)) searches.clear()
       if(!input || p.result?.type!=="text" || typeof value!=="string") return p
       if(p.name==="skill" && input.id){
         const prev=skills.get(input.id)
         if(prev?.value===value && value.length>120) return {...p,result:{...p.result,value:"[UTK: skill already loaded in "+prev.id+"]"}}
         skills.set(input.id,{id:p.id,value})
       }
-      if(["grep","glob"].includes(p.name) && value) searches.set(p.name,p.id)
       if(simple && p.name==="edit" && input.path) stale.set(input.path,true)
       return p
     })
@@ -317,9 +315,15 @@ export function economize(e,goal){
     const t=e.tools?.[k]
     if(t && !t.description?.includes(msg)) e.tools[k]={...t,description:(t.description||"")+"\n"+msg}
   }
-  if(skills.size) hint("skill","Reuse loaded skills: "+[...skills.keys()].slice(-8).join(", "))
-  for(const [k,id] of searches) hint(k,"Reuse "+id+" for identical queries unless verification is needed.")
-  if(simple) hint("read","For small changes, use known paths directly. Stop exploring once the implementation and public types are clear.")
+  // Stable tool descriptions avoid invalidating the prompt prefix after every lookup.
+  for(const k of ["grep","glob"]) hint(k,"Reuse unchanged matches unless verifying.")
+  if(simple){
+    hint("read","For small changes, read known paths together.")
+    if(/\b(?:optional|options?|defaults?)\b/i.test(goal)){
+      const check="Before editing, trace the existing call with the option omitted, then explicit false/zero and invalid inputs. Validate supplied values without rejecting internal defaults. Preserve early returns."
+      for(const k of ["patch","apply_patch","edit"]) hint(k,check)
+    }
+  }
 }
 
 export function automation(limit = 100000, options={}) {

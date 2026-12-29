@@ -8,6 +8,8 @@ Run `node opencode/verify.mjs node --test` to run local tests with short success
 
 In [three Luna tasks](economy-results.json), Economy used 6% fewer tokens than Focus after repairs and 1.6% more than plain OpenCode. Run `node economy-check.mjs PROJECT CLONE` for the targeted runtime checks.
 
+The [two-round rerun](economy-recheck.json) used stable lookup hints and added checks for omitted options. Economy used 4.5% more tokens on initial attempts and 28.4% fewer including repairs. Savings varied from 7.6% to 53.1% across the two rounds. The same three tasks were repeated, so this does not estimate general savings.
+
 The OpenCode plugin enables Focus by default and leaves experimental batching off. Set `experimentalFocus` to false to disable Focus. See [benchmarks and options](v04.md).
 
 ## v0.3 preview
