@@ -102,7 +102,7 @@ def main():
             report.add_argument("--weeks", type=int, choices=(1, 2, 4), default=2)
             report.add_argument("--output", type=Path)
         if mode == "dashboard":
-            report.add_argument("--no-open", action="store_true")
+            report.add_argument("--once", "--no-open", action="store_true", help="Print one terminal snapshot")
     for mode in ("read", "audit"):
         sub.add_parser(mode).add_argument("file", type=Path)
     sub.add_parser("run").add_argument("cmd", nargs=argparse.REMAINDER)

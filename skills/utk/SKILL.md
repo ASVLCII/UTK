@@ -5,7 +5,7 @@ description: Use for "utk stats", "utk dashboard", "utk report", noisy tests, bu
 
 # Ultimate Token Killer
 
-For `utk dashboard` or `utk report`, run the matching command and link the printed file. If the launcher is missing, invoke `python <this skill directory>/scripts/utk.py` with the same subcommand. The dashboard opens locally. Keep all scripts and the HTML template together.
+For `utk dashboard`, run `utk dashboard --once` and show the terminal output in a code block. For `utk report`, run the command and link the Markdown file. If the launcher is missing, invoke `python <this skill directory>/scripts/utk.py` with the same arguments.
 
 For `utk stats`, run `python <this skill directory>/scripts/utk.py stats` and show the report. Keep missing values unavailable. Only supply rates or throughput the user provided or measured.
 

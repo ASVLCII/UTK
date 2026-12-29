@@ -23,7 +23,8 @@ with tempfile.TemporaryDirectory() as directory:
     assert rows[0][3:] == [2, 1000] and rows[1][4] is None
     assert "$0.00200" in markdown(rows, 2, 500)
     assert totals(collect(root,1,lambda n:None))[1] is None
-    args = SimpleNamespace(mode="dashboard",weeks=1,output=None,no_open=True,rate=None,speed=None)
+    args = SimpleNamespace(mode="dashboard",weeks=1,output=root/"stats.txt",once=True,rate=None,speed=None)
     export(root,args,usage)
-    html=(root/"dashboard.html").read_text(encoding="utf8")
-    assert "/*DATA*/" not in html and str(today) in html
+    text=args.output.read_text(encoding="utf8")
+    assert "UTK // OPENCODE" in text and str(today) in text and "1,000" in text
+    assert "\033" not in text and not (root/"dashboard.html").exists()
