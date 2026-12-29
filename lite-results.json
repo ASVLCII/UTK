@@ -1,0 +1,543 @@
+{
+  "model": "openai/gpt-6-luna",
+  "variant": "low",
+  "method": "Same tasks, suffix, commits and checks as economy-results.json. Fresh clones, lt first, lu reversed order. Plain disables UTK, focus uses bd0d41d defaults, lite uses the standalone plugin before a catalog separator encoding correction. Total includes input, output, reasoning and cache through repairs. Feedback entries record cumulative usage before each repair. All 18 final patches passed economy-check.mjs and strict NodeNext TypeScript consumer compilation. No upstream suites.",
+  "totalsColumns": [
+    "mode",
+    "initial",
+    "includingRepairs"
+  ],
+  "totals": [
+    [
+      "plain",
+      367259,
+      570366
+    ],
+    [
+      "focus",
+      384522,
+      384522
+    ],
+    [
+      "lite",
+      458772,
+      458772
+    ]
+  ],
+  "runs": [
+    {
+      "n": "decamelize-lt-plain",
+      "status": "succeeded",
+      "total": 213129,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": [
+        {
+          "total": 90360,
+          "note": "Expected HELLOxXWORLD, got helloxXWORLD."
+        }
+      ]
+    },
+    {
+      "n": "decamelize-lt-lite",
+      "status": "succeeded",
+      "total": 111516,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [
+          "patch"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": []
+    },
+    {
+      "n": "indent-string-lt-lite",
+      "status": "succeeded",
+      "total": 85101,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [
+          "patch"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": []
+    },
+    {
+      "n": "decamelize-lt-focus",
+      "status": "succeeded",
+      "total": 88732,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": []
+    },
+    {
+      "n": "indent-string-lt-focus",
+      "status": "succeeded",
+      "total": 52114,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": []
+    },
+    {
+      "n": "indent-string-lt-plain",
+      "status": "succeeded",
+      "total": 52668,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": []
+    },
+    {
+      "n": "strip-indent-lt-plain",
+      "status": "succeeded",
+      "total": 51831,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": []
+    },
+    {
+      "n": "strip-indent-lt-focus",
+      "status": "succeeded",
+      "total": 60195,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": []
+    },
+    {
+      "n": "strip-indent-lt-lite",
+      "status": "succeeded",
+      "total": 84503,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": []
+    },
+    {
+      "n": "decamelize-lu-lite",
+      "status": "succeeded",
+      "total": 67234,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": []
+    },
+    {
+      "n": "decamelize-lu-plain",
+      "status": "succeeded",
+      "total": 68989,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": []
+    },
+    {
+      "n": "decamelize-lu-focus",
+      "status": "succeeded",
+      "total": 75698,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": []
+    },
+    {
+      "n": "indent-string-lu-focus",
+      "status": "succeeded",
+      "total": 50493,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": []
+    },
+    {
+      "n": "indent-string-lu-lite",
+      "status": "succeeded",
+      "total": 72900,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": []
+    },
+    {
+      "n": "indent-string-lu-plain",
+      "status": "succeeded",
+      "total": 46905,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": []
+    },
+    {
+      "n": "strip-indent-lu-plain",
+      "status": "succeeded",
+      "total": 136844,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": [
+        {
+          "note": "stripIndent(\"   a\\n    b\") threw RangeError: maxIndent must be a non-negative integer. Expected \"a\\n b\".",
+          "total": 56506
+        },
+        {
+          "note": "stripIndent(\"   a\\n    b\") threw RangeError: maxIndent must be a non-negative integer. Expected \"a\\n b\". Still failing with omitted options.",
+          "total": 108667
+        }
+      ]
+    },
+    {
+      "n": "strip-indent-lu-focus",
+      "status": "succeeded",
+      "total": 57290,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": []
+    },
+    {
+      "n": "strip-indent-lu-lite",
+      "status": "succeeded",
+      "total": 37518,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "feedback": []
+    }
+  ]
+}

@@ -1,5 +1,11 @@
 # UTK — Ultimate Token Killer
 
+## UTK Lite for OpenCode
+
+Use [utk-lite.mjs](opencode/utk-lite.mjs) on its own. Copy it to `~/.config/opencode/plugins/utk-lite.js`, move any existing UTK plugin outside that directory and restart OpenCode. To switch back, remove Lite and restore your original plugin.
+
+Lite compresses repeated reads, file listings, skill catalogs and repetitive test output in the current context. It leaves tools, model selection and workflows alone. Include `UTK_RAW` in your request to bypass it. Run `node opencode/lite.test.mjs` to verify. See [two-round results](lite-results.json).
+
 ## v0.4 experiment
 
 Set the OpenCode plugin option `economy` to true to try skill reuse, lookup reminders, shorter JavaScript function reads and pruning of superseded edit snapshots. Broad reviews skip the extra history pruning. These hints do not block tool calls. Use UTK_RAW to bypass the extra history processing.
