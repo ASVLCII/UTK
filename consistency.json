@@ -1,0 +1,260 @@
+{
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "variant": "low",
+  "method": "Fresh clones per run. Round one a plain then b experimentalFocus. Round two c experimentalFocus then d plain. UTK 3dc61cb. Input + output + reasoning + cache. All 16 passed node consistency-check.mjs PROJECT DIRECTORY. All originals failed. Targeted tests only. Prompt = task plus suffix.",
+  "sources": [
+    "lodash/lodash 2b5e6f7",
+    "sindresorhus/strip-bom c691ec5",
+    "sindresorhus/escape-string-regexp a7f7dab",
+    "sindresorhus/is-plain-obj 666df7c"
+  ],
+  "tasks": {
+    "strip-bom": "Add optional second argument {all:true} to stripBom to remove all consecutive leading BOMs. Default still removes one. Preserve type errors.",
+    "lodash": "Fix _.clamp in lodash.js so reversed numeric bounds are swapped before clamping. Keep the two-argument behavior and NaN handling.",
+    "escape-string-regexp": "Extend escapeStringRegexp with an optional second argument {slash:true} to also escape forward slashes with a backslash. Keep current defaults and type errors.",
+    "is-plain-obj": "Fix isPlainObject to return false rather than throwing for revoked proxies and proxies with throwing getPrototypeOf or has traps. Preserve current checks."
+  },
+  "suffix": " Edit only the implementation JS file. No shell, commits or test edits. External tests will run. Reply briefly.",
+  "runs": [
+    {
+      "n": "strip-bom-a",
+      "status": "succeeded",
+      "total": 37401,
+      "t": {
+        "input": 7834,
+        "output": 581,
+        "reasoning": 58,
+        "cache": {
+          "read": 28928,
+          "write": 0
+        }
+      },
+      "turns": 4
+    },
+    {
+      "n": "strip-bom-b",
+      "status": "succeeded",
+      "total": 28017,
+      "t": {
+        "input": 5995,
+        "output": 510,
+        "reasoning": 8,
+        "cache": {
+          "read": 21504,
+          "write": 0
+        }
+      },
+      "turns": 4
+    },
+    {
+      "n": "strip-bom-c",
+      "status": "succeeded",
+      "total": 28074,
+      "t": {
+        "input": 3984,
+        "output": 486,
+        "reasoning": 52,
+        "cache": {
+          "read": 23552,
+          "write": 0
+        }
+      },
+      "turns": 4
+    },
+    {
+      "n": "strip-bom-d",
+      "status": "succeeded",
+      "total": 39117,
+      "t": {
+        "input": 5378,
+        "output": 633,
+        "reasoning": 338,
+        "cache": {
+          "read": 32768,
+          "write": 0
+        }
+      },
+      "turns": 4
+    },
+    {
+      "n": "lodash-a",
+      "status": "succeeded",
+      "total": 57286,
+      "t": {
+        "input": 5261,
+        "output": 484,
+        "reasoning": 341,
+        "cache": {
+          "read": 51200,
+          "write": 0
+        }
+      },
+      "turns": 6
+    },
+    {
+      "n": "lodash-b",
+      "status": "succeeded",
+      "total": 38248,
+      "t": {
+        "input": 5942,
+        "output": 615,
+        "reasoning": 459,
+        "cache": {
+          "read": 31232,
+          "write": 0
+        }
+      },
+      "turns": 5
+    },
+    {
+      "n": "lodash-c",
+      "status": "succeeded",
+      "total": 29724,
+      "t": {
+        "input": 5735,
+        "output": 512,
+        "reasoning": 181,
+        "cache": {
+          "read": 23296,
+          "write": 0
+        }
+      },
+      "turns": 4
+    },
+    {
+      "n": "lodash-d",
+      "status": "succeeded",
+      "total": 60188,
+      "t": {
+        "input": 5832,
+        "output": 610,
+        "reasoning": 1010,
+        "cache": {
+          "read": 52736,
+          "write": 0
+        }
+      },
+      "turns": 6
+    },
+    {
+      "n": "escape-string-regexp-a",
+      "status": "succeeded",
+      "total": 39574,
+      "t": {
+        "input": 7960,
+        "output": 667,
+        "reasoning": 483,
+        "cache": {
+          "read": 30464,
+          "write": 0
+        }
+      },
+      "turns": 4
+    },
+    {
+      "n": "escape-string-regexp-b",
+      "status": "succeeded",
+      "total": 31447,
+      "t": {
+        "input": 7267,
+        "output": 698,
+        "reasoning": 826,
+        "cache": {
+          "read": 22656,
+          "write": 0
+        }
+      },
+      "turns": 4
+    },
+    {
+      "n": "escape-string-regexp-c",
+      "status": "succeeded",
+      "total": 29629,
+      "t": {
+        "input": 5722,
+        "output": 523,
+        "reasoning": 600,
+        "cache": {
+          "read": 22784,
+          "write": 0
+        }
+      },
+      "turns": 4
+    },
+    {
+      "n": "escape-string-regexp-d",
+      "status": "succeeded",
+      "total": 37109,
+      "t": {
+        "input": 8640,
+        "output": 651,
+        "reasoning": 170,
+        "cache": {
+          "read": 27648,
+          "write": 0
+        }
+      },
+      "turns": 4
+    },
+    {
+      "n": "is-plain-obj-a",
+      "status": "succeeded",
+      "total": 35459,
+      "t": {
+        "input": 4596,
+        "output": 354,
+        "reasoning": 45,
+        "cache": {
+          "read": 30464,
+          "write": 0
+        }
+      },
+      "turns": 4
+    },
+    {
+      "n": "is-plain-obj-b",
+      "status": "succeeded",
+      "total": 29103,
+      "t": {
+        "input": 4374,
+        "output": 359,
+        "reasoning": 50,
+        "cache": {
+          "read": 24320,
+          "write": 0
+        }
+      },
+      "turns": 4
+    },
+    {
+      "n": "is-plain-obj-c",
+      "status": "succeeded",
+      "total": 28041,
+      "t": {
+        "input": 5363,
+        "output": 321,
+        "reasoning": 85,
+        "cache": {
+          "read": 22272,
+          "write": 0
+        }
+      },
+      "turns": 4
+    },
+    {
+      "n": "is-plain-obj-d",
+      "status": "succeeded",
+      "total": 26627,
+      "t": {
+        "input": 7320,
+        "output": 317,
+        "reasoning": 46,
+        "cache": {
+          "read": 18944,
+          "write": 0
+        }
+      },
+      "turns": 4
+    }
+  ]
+}
