@@ -1,5 +1,5 @@
 import {automation,brief,route} from "./utk.mjs"
-const auto = automation(100)
+const auto = automation(100,{experimentalFocus:false})
 const check = ok=>{if (!ok) throw Error("failed")}
 const e = {sessionID:"one",agent:"a",tool:"task",input:{prompt:"test"},status:"error"}
 auto.after(e);auto.after({...e,agent:"b"});auto.after(e)

@@ -2,7 +2,7 @@
 
 ## v0.4 experiment
 
-Keep the default settings for now. The experimental OpenCode filters cut token use but missed two of four answers. See [benchmark and options](v04.md).
+The OpenCode plugin enables Focus by default and leaves experimental batching off. Set `experimentalFocus` to false to disable Focus. See [benchmarks and options](v04.md).
 
 ## v0.3 preview
 

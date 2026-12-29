@@ -25,7 +25,7 @@ for(const experimentalBatch of [false,true]){
   const skill={description:"Load a skill"}
   const event={sessionID:"edit",messages:[...ctx.messages,{role:"assistant",content:[{type:"text",text:"x".repeat(5000)}]}],
     tools:{read:{description:"Read"},edit:{},skill},system:[]}
-  automation(100000,{experimentalFocus:true,experimentalBatch,paths}).context(event)
+  automation(100000,experimentalBatch ? {experimentalBatch,paths} : {paths}).context(event)
   assert.doesNotMatch(event.tools.read.description,/Search first|Locate symbols with grep/)
   assert.match(event.tools.skill.description,/Load required skills together/)
   assert.equal(skill.description,"Load a skill")

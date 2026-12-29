@@ -269,6 +269,7 @@ export function optimize(e,goal,pressure) {
 }
 
 export function automation(limit = 100000, options={}) {
+  options={experimentalFocus:true,experimentalBatch:false,...options}
   const sessions = new Map()
   const state = id => {
     if (!sessions.has(id)) {
@@ -401,7 +402,7 @@ export default {
   id: "utk",
   async setup(ctx) {
     const opts=ctx.options||{}
-    const paths=opts.experimentalFocus && opts.experimentalBatch ? projectIndex(opts.repoRoot || ctx.directory) : []
+    const paths=opts.experimentalFocus!==false && opts.experimentalBatch===true ? projectIndex(opts.repoRoot || ctx.directory) : []
     const auto = automation(opts.contextBudget ?? 100000,{...opts,paths})
     if (ctx.session) {
       await ctx.session.hook("context", auto.context)
