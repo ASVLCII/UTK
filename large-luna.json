@@ -1,0 +1,376 @@
+{
+  "model": "openai/gpt-6-luna",
+  "variant": "low",
+  "method": "Same prompts, repositories and commits as large-results.json. One fresh clone per run. Plain disables UTK, before uses the original indexed prototype and fixed uses fd46c78 with experimentalFocus and experimentalBatch. Total sums assistant input, output, reasoning and cache. Status is host outcome. Passed uses large_checks.py. Both failed Jinja patches returned generators instead of lists.",
+  "runs": [
+    {
+      "n": "click-luna-plain",
+      "status": "succeeded",
+      "total": 95154,
+      "session": {
+        "input": 17032,
+        "output": 549,
+        "reasoning": 0,
+        "cache": {
+          "read": 77573,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "glob",
+          "glob",
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "n": "click-luna-before",
+      "status": "succeeded",
+      "total": 82387,
+      "session": {
+        "input": 15832,
+        "output": 633,
+        "reasoning": 0,
+        "cache": {
+          "read": 65922,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "grep",
+          "grep"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "n": "click-luna-fixed",
+      "status": "succeeded",
+      "total": 125144,
+      "session": {
+        "input": 16169,
+        "output": 519,
+        "reasoning": 0,
+        "cache": {
+          "read": 108456,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "n": "flask-luna-fixed",
+      "status": "succeeded",
+      "total": 79895,
+      "session": {
+        "input": 15954,
+        "output": 534,
+        "reasoning": 0,
+        "cache": {
+          "read": 63407,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "grep",
+          "grep",
+          "glob"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "n": "flask-luna-plain",
+      "status": "succeeded",
+      "total": 72129,
+      "session": {
+        "input": 21238,
+        "output": 406,
+        "reasoning": 0,
+        "cache": {
+          "read": 50485,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "n": "flask-luna-before",
+      "status": "succeeded",
+      "total": 90055,
+      "session": {
+        "input": 19894,
+        "output": 406,
+        "reasoning": 0,
+        "cache": {
+          "read": 69755,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": true
+    },
+    {
+      "n": "jinja-luna-before",
+      "status": "succeeded",
+      "total": 180035,
+      "session": {
+        "input": 25144,
+        "output": 710,
+        "reasoning": 0,
+        "cache": {
+          "read": 154181,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": false
+    },
+    {
+      "n": "jinja-luna-fixed",
+      "status": "succeeded",
+      "total": 185846,
+      "session": {
+        "input": 18906,
+        "output": 938,
+        "reasoning": 0,
+        "cache": {
+          "read": 166002,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [
+          "grep"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": false
+    },
+    {
+      "n": "jinja-luna-plain",
+      "status": "succeeded",
+      "total": 154921,
+      "session": {
+        "input": 37067,
+        "output": 656,
+        "reasoning": 0,
+        "cache": {
+          "read": 117198,
+          "write": 0
+        }
+      },
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read",
+          "glob"
+        ],
+        [
+          "read",
+          "read",
+          "grep",
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "passed": true
+    }
+  ]
+}
