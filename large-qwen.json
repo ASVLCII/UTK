@@ -1,0 +1,150 @@
+{
+  "model": "Local Qwen Heretic 4B 32K via OpenCode and llama.cpp, reasoning off",
+  "method": "Same prompts and commits as large-results.json. plain disabled UTK, before used the prior indexed prototype, fixed used fd46c78 with experimentalBatch and experimentalFocus. One shared local server. Stopped six unfinished runs after roughly ten minutes of shared runtime. No tracked edits. All nine failed large_checks.py. Status describes session only. Partial token counts cannot measure savings.",
+  "runs": [
+    {
+      "n": "click-alt-plain",
+      "status": "interrupted",
+      "total": 46689,
+      "t": {
+        "input": 20661,
+        "output": 936,
+        "reasoning": 0,
+        "cache": {
+          "read": 25092,
+          "write": 0
+        }
+      },
+      "reads": 1,
+      "turns": 4
+    },
+    {
+      "n": "click-alt-before",
+      "status": "succeeded",
+      "total": 7742,
+      "t": {
+        "input": 7584,
+        "output": 158,
+        "reasoning": 0,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      },
+      "reads": 0,
+      "turns": 1
+    },
+    {
+      "n": "click-alt-fixed",
+      "status": "interrupted",
+      "total": 56959,
+      "t": {
+        "input": 40559,
+        "output": 474,
+        "reasoning": 0,
+        "cache": {
+          "read": 15926,
+          "write": 0
+        }
+      },
+      "reads": 4,
+      "turns": 4
+    },
+    {
+      "n": "flask-alt-plain",
+      "status": "interrupted",
+      "total": 29996,
+      "t": {
+        "input": 5011,
+        "output": 319,
+        "reasoning": 0,
+        "cache": {
+          "read": 24666,
+          "write": 0
+        }
+      },
+      "reads": 5,
+      "turns": 3
+    },
+    {
+      "n": "flask-alt-before",
+      "status": "interrupted",
+      "total": 23552,
+      "t": {
+        "input": 15676,
+        "output": 209,
+        "reasoning": 0,
+        "cache": {
+          "read": 7667,
+          "write": 0
+        }
+      },
+      "reads": 3,
+      "turns": 4
+    },
+    {
+      "n": "flask-alt-fixed",
+      "status": "interrupted",
+      "total": 23360,
+      "t": {
+        "input": 7842,
+        "output": 196,
+        "reasoning": 0,
+        "cache": {
+          "read": 15322,
+          "write": 0
+        }
+      },
+      "reads": 1,
+      "turns": 4
+    },
+    {
+      "n": "jinja-alt-plain",
+      "status": "interrupted",
+      "total": 19505,
+      "t": {
+        "input": 2925,
+        "output": 136,
+        "reasoning": 0,
+        "cache": {
+          "read": 16444,
+          "write": 0
+        }
+      },
+      "reads": 2,
+      "turns": 2
+    },
+    {
+      "n": "jinja-alt-before",
+      "status": "succeeded",
+      "total": 16843,
+      "t": {
+        "input": 15766,
+        "output": 1077,
+        "reasoning": 0,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      },
+      "reads": 0,
+      "turns": 2
+    },
+    {
+      "n": "jinja-alt-fixed",
+      "status": "succeeded",
+      "total": 7730,
+      "t": {
+        "input": 7564,
+        "output": 166,
+        "reasoning": 0,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      },
+      "reads": 0,
+      "turns": 1
+    }
+  ]
+}
