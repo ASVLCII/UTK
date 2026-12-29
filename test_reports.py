@@ -26,5 +26,13 @@ with tempfile.TemporaryDirectory() as directory:
     args = SimpleNamespace(mode="dashboard",weeks=1,output=root/"stats.txt",once=True,rate=None,speed=None)
     export(root,args,usage)
     text=args.output.read_text(encoding="utf8")
-    assert "UTK // OPENCODE" in text and str(today) in text and "1,000" in text
+    assert "UTK  /  OpenCode" in text and str(today) in text and "1,000" in text
     assert "\033" not in text and not (root/"dashboard.html").exists()
+    from utk_reports import terminal
+    for width in (32, 48, 80):
+        for metric in range(1,5):
+            output=terminal(rows, 2, 500, metric, width)
+            assert max(map(len,output.splitlines())) <= width
+            assert ">" in output
+    assert "-- unavailable" in terminal([[str(today),None,None,0,None]])
+    assert "-100" in terminal([[str(today),100,0,1,-100]],metric=4)

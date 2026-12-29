@@ -63,66 +63,121 @@ def markdown(rows, rate, speed):
         "Compression uses four characters per token. Actual time and billing savings require a baseline.", ""])
 
 
-def terminal(rows, rate=None, speed=None, metric=1, width=80, color=False):
-    width = max(32, min(width, 96))
-    def ink(text, code=36):
+def terminal(rows, rate=None, speed=None, metric=1, width=80, color=False, unicode=True):
+    width = max(24, min(width, 96))
+    def ink(text, code="1;36"):
         return f"\033[{code}m{text}\033[0m" if color else text
 
-    def number(value, money=False):
-        if value is None:
+    def number(x, money=False):
+        if x is None:
             return "--"
-        return f"${value:,.4f}" if money else f"{value:,.0f}"
+        if money:
+            return "$"+format(x, ",.4f" if 0 < abs(x) < .01 else ",.2f")
+        return f"{x:,.0f}"
 
+    title = ["", "Tokens used", "Reported cost", "Context checks", "Est. tokens avoided"][metric]
     _, tokens, cost, checks, saved = totals(rows)
-    title = ["", "TOKENS", "COST", "CHECKS", "NET AVOIDED"][metric]
-    lines = [ink("UTK // OPENCODE", "1;36") + f"   {len(rows)} days",
-             f"{rows[-1][0]} .. {rows[0][0]}", "=" * width,
-             f"{number(tokens)} tokens   {number(cost, True)}",
-             f"{checks:,} checks   {number(saved)} est. tokens avoided"]
-    if saved is not None:
-        money = number(saved*rate/1e6, True) if rate is not None else "--"
-        seconds = f"{saved/speed:.2f}s" if speed else "--"
-        lines.append(f"Est. input savings   {money}   {seconds}")
-    else:
-        lines.append("No compression samples yet.")
     values = [number(row[metric], metric == 2) for row in rows]
-    digits = max(len(title), max(map(len, values)))
-    span = max(1, width - digits - 13)
-    peak = max(abs(row[metric] or 0) for row in rows) or 1
-    lines.extend(["-" * width, "DAY       " + title.rjust(digits) + "   RELATIVE"[:span+3]])
-    for row, label in reversed(list(zip(rows, values))):
-        value = row[metric]
-        n = max(1, round(abs(value)*span/peak)) if value else 0
-        bar = ink("#"*n, 33 if value < 0 else 36) if n else "."
-        day = dt.date.fromisoformat(row[0]).strftime("%a %d")
-        lines.append(f"{day:<10}{label:>{digits}}   {bar}")
-    lines.extend(["-" * width, "Today partial | Cache included", "-- unavailable | Estimates only"])
+    peak = max(abs(row[metric] or 0) for row in rows)
+    digits = max(map(len, values))
+    span = width - digits - 13
+    line = ("─" if unicode else "-") * width
+    period = rows[-1][0] + " / " + rows[0][0]
+    brand = "UTK  /  OpenCode"
+    header = brand.ljust(width-len(period)) + period if width >= 44 else brand+"\n"+period
+    lines = [ink(header), line]
+    summary = [number(tokens)+" tokens", number(cost, True)+" reported", f"{checks:,} checks"]
+    lines.extend(["    ".join(summary)] if sum(map(len,summary))+8 <= width else summary)
+    if saved is None:
+        lines.append("No compression data yet" if checks == 0 else "Savings unavailable")
+    else:
+        lines.append(ink(number(saved)+(" est. tokens avoided" if width>=40 else " est. avoided"), "33" if saved < 0 else "32"))
+        if rate is not None:
+            lines.append(number(saved*rate/1e6,True)+" est. saved")
+        if speed:
+            lines.append(f"{saved/speed:,.2f}s est. saved")
+    lines += ["", ink(title.upper())]
+    if any(row[metric] is not None for row in rows):
+        for day, label in zip(rows, values):
+            date = dt.date.fromisoformat(day[0])
+            stamp = date.strftime("%d %b") if width >= 40 else date.strftime("%m/%d")
+            value = day[metric]
+            n = max(1, round(abs(value)*span/peak)) if value else 0
+            mark = ">" if day is rows[0] else " "
+            prefix = f"{mark} {stamp}  {label:>{digits}}"
+            if n and span > 0:
+                bar = ("█" if unicode else "#") * n
+                prefix += "   " + ink(bar, "33" if value < 0 else "1;36" if abs(value)==peak else "36")
+            lines.append(prefix)
+    lines += [line, "> Today, still in progress" if width >= 26 else "> Today (partial)"]
+    if metric == 1:
+        lines.append("Includes cached tokens")
+    if any(r[metric] is None for r in rows):
+        lines.append("-- unavailable")
     return "\n".join(lines)
+
+
+def keypress():
+    if os.name == "nt":
+        import msvcrt
+        key = msvcrt.getwch()
+        if key in ("\x00", "\xe0"):
+            return {"K":"w", "M":"w", "H":"m", "P":"m"}.get(msvcrt.getwch(),"")
+        return key.lower()
+    import termios
+    import tty
+    fd = sys.stdin.fileno()
+    saved = termios.tcgetattr(fd)
+    try:
+        tty.setcbreak(fd)
+        return sys.stdin.read(1).lower()
+    finally:
+        termios.tcsetattr(fd, termios.TCSADRAIN, saved)
 
 
 def dashboard(rows, args, refresh):
     interactive = sys.stdout.isatty() and sys.stdin.isatty() and not args.once
     ansi = interactive and os.environ.get("TERM") != "dumb"
-    selected, metric = len(rows), 1
-    while True:
+    unicode = (sys.stdout.encoding or "").lower().replace("-", "") == "utf8"
+    selected, metric, page = len(rows), 1, 0
+    if ansi:
+        print("\033[?1049h\033[?25l",end="")
+    try:
+        while True:
+            width, height = shutil.get_terminal_size()
+            if ansi:
+                print("\033[H\033[2J", end="")
+            view = terminal(rows[:selected], args.rate, args.speed, metric,
+                            width-1, ansi and "NO_COLOR" not in os.environ, unicode)
+            lines = view.splitlines()
+            capacity = max(1, height-3)
+            pages = (len(lines)+capacity-1)//capacity if interactive else 1
+            page %= pages
+            if pages > 1:
+                print("\n".join(lines[page*capacity:(page+1)*capacity]))
+                print(f"n next page  {page+1}/{pages}")
+            else:
+                print(view)
+            if not interactive:
+                return
+            keys = "m metric   w week/all   r refresh   q quit"
+            print(keys if width > len(keys) else "m plot  w days  r  q", end="", flush=True)
+            key = keypress()
+            page = page+1 if key=="n" else 0
+            if key in ("q", "\x03", "\x04"):
+                return
+            if key == "m":
+                metric = metric % 4 + 1
+            elif key == "w":
+                selected = 7 if selected != 7 else len(rows)
+            elif key == "r":
+                print("\rRefreshing...          ", end="", flush=True)
+                rows = refresh()
+    except (EOFError, KeyboardInterrupt):
+        return
+    finally:
         if ansi:
-            print("\033[2J\033[H", end="")
-        print(terminal(rows[:selected], args.rate, args.speed, metric,
-                       shutil.get_terminal_size().columns-1, ansi and "NO_COLOR" not in os.environ))
-        if not interactive:
-            return
-        try:
-            key = input("[m] metric  [w] week/all  [r] refresh  [q] quit > ").strip().lower()
-        except (EOFError, KeyboardInterrupt):
-            return
-        if key in ("q", ""):
-            return
-        if key == "m":
-            metric = metric % 4 + 1
-        elif key == "w":
-            selected = 7 if selected != 7 else len(rows)
-        elif key == "r":
-            rows = refresh()
+            print("\033[?25h\033[?1049l",end="",flush=True)
 
 
 def export(root, args, usage):
