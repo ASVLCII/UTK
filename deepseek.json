@@ -1,0 +1,141 @@
+{
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "variant": "low",
+  "promptPrefix": "Read only. Inspect ",
+  "tasks": {
+    "url": "src/urllib3/util/timeout.py for start_connect. What exception class does a second call raise? Return only the class name.",
+    "its": "src/itsdangerous/encoding.py for int_to_bytes. What is the length of the result for input zero? Return only the integer.",
+    "human": "src/humanize/filesize.py for naturalsize. What numeric base does GNU mode use when binary is false? Return only the integer.",
+    "req": "src/requests/utils.py for guess_filename. What does it return for a stream named <stdin>? Return only the Python literal."
+  },
+  "runs": [
+    {
+      "name": "url-final",
+      "status": "succeeded",
+      "answer": [
+        "TimeoutStateError"
+      ],
+      "tokens": {
+        "input": 5471,
+        "output": 171,
+        "reasoning": 9,
+        "cache": {
+          "read": 14336,
+          "write": 0
+        }
+      }
+    },
+    {
+      "name": "url-plain",
+      "status": "succeeded",
+      "answer": [
+        "TimeoutStateError"
+      ],
+      "tokens": {
+        "input": 7061,
+        "output": 75,
+        "reasoning": 0,
+        "cache": {
+          "read": 9984,
+          "write": 0
+        }
+      }
+    },
+    {
+      "name": "its-plain",
+      "status": "succeeded",
+      "answer": [
+        "0"
+      ],
+      "tokens": {
+        "input": 7383,
+        "output": 46,
+        "reasoning": 39,
+        "cache": {
+          "read": 10240,
+          "write": 0
+        }
+      }
+    },
+    {
+      "name": "its-final",
+      "status": "succeeded",
+      "answer": [
+        "0"
+      ],
+      "tokens": {
+        "input": 5179,
+        "output": 72,
+        "reasoning": 26,
+        "cache": {
+          "read": 7936,
+          "write": 0
+        }
+      }
+    },
+    {
+      "name": "human-final",
+      "status": "succeeded",
+      "answer": [
+        "1024"
+      ],
+      "tokens": {
+        "input": 5249,
+        "output": 48,
+        "reasoning": 64,
+        "cache": {
+          "read": 8448,
+          "write": 0
+        }
+      }
+    },
+    {
+      "name": "human-plain",
+      "status": "succeeded",
+      "answer": [
+        "1024"
+      ],
+      "tokens": {
+        "input": 7731,
+        "output": 48,
+        "reasoning": 26,
+        "cache": {
+          "read": 10496,
+          "write": 0
+        }
+      }
+    },
+    {
+      "name": "req-plain",
+      "status": "succeeded",
+      "answer": [
+        "None"
+      ],
+      "tokens": {
+        "input": 7363,
+        "output": 135,
+        "reasoning": 40,
+        "cache": {
+          "read": 18688,
+          "write": 0
+        }
+      }
+    },
+    {
+      "name": "req-final",
+      "status": "succeeded",
+      "answer": [
+        "None"
+      ],
+      "tokens": {
+        "input": 5242,
+        "output": 135,
+        "reasoning": 22,
+        "cache": {
+          "read": 14336,
+          "write": 0
+        }
+      }
+    }
+  ]
+}
