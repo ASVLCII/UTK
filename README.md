@@ -2,6 +2,12 @@
 
 ## v0.4 experiment
 
+Set the OpenCode plugin option `economy` to true to try skill reuse, lookup reminders, shorter JavaScript function reads and pruning of superseded edit snapshots. Broad reviews skip the extra history pruning. These hints do not block tool calls. Use UTK_RAW to bypass the extra history processing.
+
+Run `node opencode/verify.mjs node --test` to run local tests with short success output. The wrapper preserves exit failures and removes recognized passing TAP blocks. It streams large logs unchanged after 4 MiB. The plugin never starts tests on its own.
+
+In [three Luna tasks](economy-results.json), Economy used 6% fewer tokens than Focus after repairs and 1.6% more than plain OpenCode. Run `node economy-check.mjs PROJECT CLONE` for the targeted runtime checks.
+
 The OpenCode plugin enables Focus by default and leaves experimental batching off. Set `experimentalFocus` to false to disable Focus. See [benchmarks and options](v04.md).
 
 ## v0.3 preview

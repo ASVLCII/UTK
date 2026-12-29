@@ -1,0 +1,323 @@
+{
+  "model": "openai/gpt-6-luna",
+  "variant": "low",
+  "sources": [
+    "sindresorhus/strip-indent a554228",
+    "sindresorhus/indent-string 4d37be9",
+    "sindresorhus/decamelize 4886646"
+  ],
+  "tasks": {
+    "strip-indent": "Extend stripIndent with an optional second argument {maxIndent: number} to cap the number of leading whitespace characters removed per line. Reject negative or noninteger caps with RangeError. Preserve dedent and defaults.",
+    "indent-string": "Add an optional boolean skipFirstLine option to indentString. When true leave the first physical line untouched, preserve CRLF, and keep includeEmptyLines behavior on later lines. Preserve defaults.",
+    "decamelize": "Add a boolean uppercase option to decamelize. When true uppercase output words but preserve separator text exactly. Preserve defaults. Reject uppercase together with preserveConsecutiveUppercase using TypeError."
+  },
+  "suffix": " Edit index.js and index.d.ts only. No shell, commits or test edits. External tests will run. Reply briefly.",
+  "method": "One fresh clone and session per task per mode. Plain disabled global UTK, focus used dbf9137 plugin with Focus default enabled, economy used the new opt-in hooks. Total sums input, output, reasoning and cache including same-session repairs. Runtime checks via economy-check.mjs plus strict tsc --noEmit NodeNext consumers of each new option. All 9 passed after repairs. No upstream suites. Feedback array records initial failures plus any further failure. Local checks run externally. Not a billing estimate.",
+  "runs": [
+    {
+      "n": "strip-indent-plain",
+      "status": "succeeded",
+      "total": 75121,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "initial": 75121,
+      "feedback": []
+    },
+    {
+      "n": "strip-indent-focus",
+      "status": "succeeded",
+      "total": 80976,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [],
+        [
+          "skill"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "initial": 46349,
+      "feedback": [
+        "stripIndent(\"   a\\n    b\") threw RangeError: maxIndent must be a non-negative integer. Expected \"a\\n b\"."
+      ]
+    },
+    {
+      "n": "strip-indent-economy",
+      "status": "succeeded",
+      "total": 115068,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "initial": 56816,
+      "feedback": [
+        "stripIndent(\"   a\\n    b\") threw RangeError: maxIndent must be a non-negative integer. Expected \"a\\n b\"."
+      ]
+    },
+    {
+      "n": "indent-string-economy",
+      "status": "succeeded",
+      "total": 89523,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "initial": 89523,
+      "feedback": []
+    },
+    {
+      "n": "indent-string-plain",
+      "status": "succeeded",
+      "total": 87850,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "initial": 87850,
+      "feedback": []
+    },
+    {
+      "n": "indent-string-focus",
+      "status": "succeeded",
+      "total": 183583,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [
+          "patch"
+        ],
+        [],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "initial": 52813,
+      "feedback": [
+        "indentString(\"\\nb\\n\\nc\",1,{skipFirstLine:true}) returned \"\\n b\\n \\n c\", expected \"\\n b\\n\\n c\".",
+        "Single line 'a' became ' a' with skipFirstLine enabled."
+      ]
+    },
+    {
+      "n": "decamelize-focus",
+      "status": "succeeded",
+      "total": 43721,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "initial": 43721,
+      "feedback": []
+    },
+    {
+      "n": "decamelize-economy",
+      "status": "succeeded",
+      "total": 85159,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "glob"
+        ],
+        [
+          "read",
+          "read"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "initial": 85159,
+      "feedback": []
+    },
+    {
+      "n": "decamelize-plain",
+      "status": "succeeded",
+      "total": 122084,
+      "tools": [
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "skill"
+        ],
+        [
+          "read"
+        ],
+        [
+          "read"
+        ],
+        [
+          "patch"
+        ],
+        [
+          "patch"
+        ],
+        []
+      ],
+      "initial": 122084,
+      "feedback": []
+    }
+  ]
+}
