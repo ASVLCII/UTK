@@ -38,3 +38,8 @@ with tempfile.TemporaryDirectory() as directory:
             assert ">" in output
     assert "-- unavailable" in terminal([[str(today),None,None,0,None]])
     assert "-100" in terminal([[str(today),100,0,1,-100]],metric=4)
+    from utk_reports import chat_chart
+    cache=[]
+    chart=chat_chart(collect(root,1,usage,cache),cache)
+    assert cache==[1]*7 and "721 tokens" in chart and chart.count("<section ")==7
+    assert "Unavailable" in chat_chart(collect(root,1,lambda n:None),[None]*7)

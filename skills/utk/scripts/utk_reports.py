@@ -6,10 +6,10 @@ import sys
 import re
 
 
-def collect(root, weeks, usage):
+def collect(root, weeks, usage, cache_reads=None):
     today = dt.date.today()
     rows = []
-    previous = (0, 0)
+    previous = (0, 0, 0)
     # OpenCode returns cumulative totals from local midnight through now.
     for n in range(1, weeks * 7 + 1):
         day = today - dt.timedelta(days=n - 1)
@@ -18,13 +18,16 @@ def collect(root, weeks, usage):
         if data and dt.datetime.fromtimestamp(data["range"]["from"]/1000).date() == day:
             t = data["tokens"]
             current = (t["input"] + t["output"] + t["reasoning"] +
-                       t["cache"]["read"] + t["cache"]["write"], data["cost"])
+                       t["cache"]["read"] + t["cache"]["write"], data["cost"], t["cache"]["read"])
         tokens = cost = None
         if current and previous:
             change = current[0] - previous[0]
             delta = round(current[1] - previous[1], 8)
             if change >= 0 and delta >= 0:
                 tokens, cost = change, delta
+        if cache_reads is not None:
+            cached = current[2]-previous[2] if tokens is not None else None
+            cache_reads.append(cached if cached is not None and 0 <= cached <= tokens else None)
         previous = current
         try:
             with (root / f"{day}.log").open(encoding="ascii", errors="replace") as stream:
@@ -186,7 +189,35 @@ def dashboard(rows, args, refresh):
             print("\033[?25h\033[?1049l",end="",flush=True)
 
 
+def chat_chart(rows, cache_reads):
+    _, total, cost, checks, saved = totals(rows)
+    peak = max(row[1] or 0 for row in rows) or 1
+    headline = f"{total:,} tokens" if total is not None else "Partial data"
+    parts = ['<html><body><style>p{margin:15px 0 8px}section{height:11px}i{display:inline-block;width:11px;height:11px}footer{margin-top:15px;line-height:1.7}</style>',
+             f'<strong>OpenCode &middot; {len(rows)} days &middot; {headline}</strong>']
+    for row, cached in zip(rows, cache_reads):
+        day = dt.date.fromisoformat(row[0]).strftime("%d %b")
+        label = "Unavailable" if row[1] is None else f"{row[1]:,} tokens"
+        parts.append(f'<p>{day} &middot; {label}</p>')
+        if row[1]:
+            fill = "var(--muted)"
+            if cached is not None:
+                split = 100*(1-cached/row[1])
+                fill = f"linear-gradient(90deg,var(--chart-1) {split}%,var(--chart-2) {split}%)"
+            parts.append(f'<section style="width:{100*row[1]/peak}%;background:{fill}"></section>')
+    parts.append('<footer><i style="background:var(--chart-1)"></i> Other tokens &nbsp; <i style="background:var(--chart-2)"></i> Cache reads<br>')
+    if cost is not None:
+        parts.append(f"${cost:,.2f} reported &middot; ")
+    parts.append(f"{saved:,.0f} est. tokens avoided" if saved is not None else "No compression data yet")
+    return "".join(parts)+"</footer></body></html>"
+
+
 def export(root, args, usage):
+    if getattr(args,"chat",False):
+        cache_reads = []
+        rows = collect(root, args.weeks, usage, cache_reads)
+        print(chat_chart(rows, cache_reads))
+        return
     rows = collect(root, args.weeks, usage)
     if args.mode == "dashboard" and not args.output:
         return dashboard(rows, args, lambda weeks: collect(root, weeks, usage))

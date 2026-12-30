@@ -102,6 +102,7 @@ def main():
             report.add_argument("--weeks", type=int, choices=(1, 2, 4), default=1 if mode == "dashboard" else 2)
             report.add_argument("--output", type=Path)
         if mode == "dashboard":
+            report.add_argument("--chat", action="store_true", help="Emit an inline T3 chart")
             report.add_argument("--once", "--no-open", action="store_true", help="Print one terminal snapshot")
     for mode in ("read", "audit"):
         sub.add_parser(mode).add_argument("file", type=Path)

@@ -5,7 +5,9 @@ description: Use for "utk stats", "utk dashboard", "utk report", noisy tests, bu
 
 # Ultimate Token Killer
 
-For `utk dashboard`, run `utk dashboard --once` and show the terminal output in a code block. For `utk report`, run the command and link the Markdown file. If the launcher is missing, invoke `python <this skill directory>/scripts/utk.py` with the same arguments.
+For `utk dashboard`, display only the dashboard. No preamble, explanation or follow-up. In T3 Code run `utk dashboard --chat`, pass the returned HTML to html_preview then html_render using the measured height. Do not echo HTML or add text after the chart. Without inline rendering use `utk dashboard --once` in a single code block.
+
+For `utk report`, run the command and link the Markdown file. If the launcher is missing, invoke `python <this skill directory>/scripts/utk.py` with the same arguments.
 
 For `utk stats`, run `python <this skill directory>/scripts/utk.py stats` and show the report. Keep missing values unavailable. Only supply rates or throughput the user provided or measured.
 
