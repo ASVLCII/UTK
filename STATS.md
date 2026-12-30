@@ -2,7 +2,7 @@
 
 Run `utk dashboard` in a terminal. Press m to cycle through usage, cost, checks and estimated tokens avoided, w to toggle the last week, n to page through short displays, r to refresh or q to quit. Keys work without Enter. Bars scale to the largest magnitude in view. Use `--once` for a single snapshot or `--output usage.txt` to save one. Piped output automatically uses plain text.
 
-Run `utk report` to save a dated Markdown report with daily usage and rolling weekly totals. Both commands print the file path, default to two weeks and accept `--weeks 1`, `--weeks 2`, or `--weeks 4`. Use `--output` for a custom .txt or .md path. Existing snapshots at that path are replaced. Without the launcher, use `python skills/utk/scripts/utk.py dashboard` or `python skills/utk/scripts/utk.py report`.
+Run `utk report` to save a dated Markdown report with daily usage and rolling weekly totals. The dashboard defaults to seven days and the report to two weeks. Both accept `--weeks 1`, `--weeks 2`, or `--weeks 4`. Use `--output` for a custom .txt or .md path. Existing snapshots at that path are replaced. Without the launcher, use `python skills/utk/scripts/utk.py dashboard` or `python skills/utk/scripts/utk.py report`.
 
 Daily usage is estimated by subtracting successive OpenCode totals. Concurrent activity may affect the differences. Missing days are marked unavailable. Compression estimates cover only recorded checks. Both views accept the rate and speed flags below.
 

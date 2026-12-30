@@ -99,7 +99,7 @@ def main():
         report.add_argument("--rate", type=float, help="effective USD per million input tokens")
         report.add_argument("--speed", type=float, help="measured input tokens per second")
         if mode != "stats":
-            report.add_argument("--weeks", type=int, choices=(1, 2, 4), default=2)
+            report.add_argument("--weeks", type=int, choices=(1, 2, 4), default=1 if mode == "dashboard" else 2)
             report.add_argument("--output", type=Path)
         if mode == "dashboard":
             report.add_argument("--once", "--no-open", action="store_true", help="Print one terminal snapshot")

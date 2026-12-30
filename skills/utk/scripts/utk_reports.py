@@ -64,7 +64,7 @@ def markdown(rows, rate, speed):
 
 
 def terminal(rows, rate=None, speed=None, metric=1, width=80, color=False, unicode=True):
-    width = max(24, min(width, 96))
+    width = max(24, min(width, 60))
     def ink(text, code="1;36"):
         return f"\033[{code}m{text}\033[0m" if color else text
 
@@ -96,7 +96,7 @@ def terminal(rows, rate=None, speed=None, metric=1, width=80, color=False, unico
             lines.append(number(saved*rate/1e6,True)+" est. saved")
         if speed:
             lines.append(f"{saved/speed:,.2f}s est. saved")
-    lines += ["", ink(title.upper())]
+    lines.append(ink(title.upper()))
     if any(row[metric] is not None for row in rows):
         for day, label in zip(rows, values):
             date = dt.date.fromisoformat(day[0])
@@ -109,11 +109,14 @@ def terminal(rows, rate=None, speed=None, metric=1, width=80, color=False, unico
                 bar = ("█" if unicode else "#") * n
                 prefix += "   " + ink(bar, "33" if value < 0 else "1;36" if abs(value)==peak else "36")
             lines.append(prefix)
-    lines += [line, "> Today, still in progress" if width >= 26 else "> Today (partial)"]
-    if metric == 1:
-        lines.append("Includes cached tokens")
-    if any(r[metric] is None for r in rows):
-        lines.append("-- unavailable")
+    footer = "> Today (partial)"
+    for note in (["Cache included"] if metric == 1 else []) + (["-- unavailable"] if any(r[metric] is None for r in rows) else []):
+        if len(footer)+len(note)+3 > width:
+            lines.append(footer)
+            footer = note
+        else:
+            footer += "   " + note
+    lines.append(footer)
     return "\n".join(lines)
 
 
@@ -150,7 +153,7 @@ def dashboard(rows, args, refresh):
             view = terminal(rows[:selected], args.rate, args.speed, metric,
                             width-1, ansi and "NO_COLOR" not in os.environ, unicode)
             lines = view.splitlines()
-            capacity = max(1, height-3)
+            capacity = max(1, height-1 if len(lines)<height else height-2)
             pages = (len(lines)+capacity-1)//capacity if interactive else 1
             page %= pages
             if pages > 1:
@@ -169,10 +172,13 @@ def dashboard(rows, args, refresh):
             if key == "m":
                 metric = metric % 4 + 1
             elif key == "w":
+                if len(rows) == 7:
+                    print("\rLoading two weeks...", end="", flush=True)
+                    rows = refresh(2)
                 selected = 7 if selected != 7 else len(rows)
             elif key == "r":
                 print("\rRefreshing...          ", end="", flush=True)
-                rows = refresh()
+                rows = refresh(len(rows)//7)
     except (EOFError, KeyboardInterrupt):
         return
     finally:
@@ -183,7 +189,7 @@ def dashboard(rows, args, refresh):
 def export(root, args, usage):
     rows = collect(root, args.weeks, usage)
     if args.mode == "dashboard" and not args.output:
-        return dashboard(rows, args, lambda: collect(root, args.weeks, usage))
+        return dashboard(rows, args, lambda weeks: collect(root, weeks, usage))
     dest = (args.output or root / f"report-{rows[0][0]}.md").resolve()
     if dest.suffix.lower() != (".txt" if args.mode == "dashboard" else ".md"):
         raise SystemExit("Use .txt for dashboard snapshots or .md for reports.")

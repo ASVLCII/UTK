@@ -27,6 +27,8 @@ with tempfile.TemporaryDirectory() as directory:
     export(root,args,usage)
     text=args.output.read_text(encoding="utf8")
     assert "UTK  /  OpenCode" in text and str(today) in text and "1,000" in text
+    assert len(text.splitlines()) <= 14
+    assert max(map(len, text.splitlines())) <= 60
     assert "\033" not in text and not (root/"dashboard.html").exists()
     from utk_reports import terminal
     for width in (32, 48, 80):
