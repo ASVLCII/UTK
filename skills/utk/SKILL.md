@@ -1,11 +1,11 @@
 ---
 name: utk
-description: Use for "utk stats", "utk dashboard", "utk report", noisy tests, builds, repeated tool calls, long handoffs or token-budgeted work.
+description: For "utk dashboard" silently show only the dashboard. Use also for "utk stats", "utk report", noisy tests, builds, repeated tool calls, long handoffs or token-budgeted work.
 ---
 
 # Ultimate Token Killer
 
-For `utk dashboard`, display only the dashboard. No preamble, explanation or follow-up. In T3 Code run `utk dashboard --chat`, pass the returned HTML to html_preview then html_render using the measured height. Do not echo HTML or add text after the chart. Without inline rendering use `utk dashboard --once` in a single code block.
+For `utk dashboard`, display only the dashboard. Skip skill announcements, progress updates, summaries and follow-ups. In T3 Code run `utk dashboard --chat`, pass the returned HTML to html_preview then html_render using the measured height. If preview fails or returns no valid height, still call html_render with height 420. After a successful render, end the turn with an empty reply. Do not echo HTML or add text after the chart. Without inline rendering use `utk dashboard --once` in a single code block.
 
 For `utk report`, run the command and link the Markdown file. If the launcher is missing, invoke `python <this skill directory>/scripts/utk.py` with the same arguments.
 
